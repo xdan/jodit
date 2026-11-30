@@ -9,6 +9,15 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.21.1
+
+#### :bug: Bug Fix
+
+- Keep the Update button's text styling when editing a link ([#1851](https://github.com/xdan/jodit/pull/1851)).
+- Avoid inserting a visible space when moving the caret out of inline formatting with the right arrow key ([#1857](https://github.com/xdan/jodit/pull/1857)).
+
+Thanks [@brendon](https://github.com/brendon).
+
 ## 4.21.0
 
 #### :rocket: New Feature
