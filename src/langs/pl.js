@@ -83,6 +83,7 @@ module.exports = {
 	Image: 'Grafika',
 	file: 'Plik',
 	'Image properties': 'Właściwości grafiki',
+	'Edit image': 'Edytuj grafikę',
 	Cancel: 'Anuluj',
 	Ok: 'OK',
 	'Your code is similar to HTML. Keep as HTML?':

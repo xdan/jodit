@@ -82,6 +82,7 @@ module.exports = {
 	file: 'ملف',
 	Advanced: 'متقدم',
 	'Image properties': 'خصائص الصورة',
+	'Edit image': 'تحرير الصورة',
 	Cancel: 'إلغاء',
 	Ok: 'حسنا',
 	'File Browser': 'متصفح الملفات',

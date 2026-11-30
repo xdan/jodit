@@ -83,6 +83,7 @@ module.exports = {
 	file: 'fichier',
 	Advanced: 'Avancé',
 	'Image properties': "Propriétés de l'image",
+	'Edit image': "Modifier l'image",
 	Cancel: 'Annuler',
 	Ok: 'OK',
 	'Your code is similar to HTML. Keep as HTML?':

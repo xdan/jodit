@@ -81,6 +81,7 @@ module.exports = {
 	Image: 'תמונה',
 	file: 'קובץ',
 	'Image properties': 'מאפייני תמונה',
+	'Edit image': 'ערוך תמונה',
 	Cancel: 'ביטול',
 	Ok: 'אישור',
 	'Your code is similar to HTML. Keep as HTML?':

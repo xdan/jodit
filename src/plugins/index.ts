@@ -23,6 +23,7 @@ import 'jodit/plugins/color/color';
 import 'jodit/plugins/copy-format/copy-format';
 import 'jodit/plugins/drag-and-drop/drag-and-drop';
 import 'jodit/plugins/drag-and-drop-element/drag-and-drop-element';
+import 'jodit/plugins/edit-image/edit-image';
 import 'jodit/plugins/enter/enter';
 import 'jodit/plugins/file/file';
 import 'jodit/plugins/focus/focus';
