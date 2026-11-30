@@ -10,6 +10,39 @@ Edits an image in place with [`@jodit/image-editor`](https://www.npmjs.com/packa
 
 It needs no file browser connector, unlike the image properties dialog's Edit button, which crops and resizes on the server.
 
+## Installation
+
+This plugin isn't in Jodit's main build, so load it after Jodit. The fat build (`jodit.fat.min.js`) has it already.
+
+**ES modules:**
+
+```html
+<link rel="stylesheet" href="./node_modules/jodit/es2021/jodit.min.css" />
+<link
+	rel="stylesheet"
+	href="./node_modules/jodit/es2021/plugins/edit-image/edit-image.min.css"
+/>
+<script type="module">
+	import { Jodit } from './node_modules/jodit/esm/index.js';
+	import './node_modules/jodit/esm/plugins/edit-image/edit-image.js';
+
+	Jodit.make('#editor', { uploader: { url: '/upload' } });
+</script>
+```
+
+**Script tags:**
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/jodit@4/es2021/jodit.min.css" />
+<script src="https://unpkg.com/jodit@4/es2021/jodit.min.js"></script>
+
+<link
+	rel="stylesheet"
+	href="https://unpkg.com/jodit@4/es2021/plugins/edit-image/edit-image.min.css"
+/>
+<script src="https://unpkg.com/jodit@4/es2021/plugins/edit-image/edit-image.min.js"></script>
+```
+
 ## Features
 
 - An Edit image button in the image popup, shown when there's somewhere to upload the result

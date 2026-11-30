@@ -120,6 +120,21 @@ describe('Edit image plugin', () => {
 				).equals(shown);
 			});
 		});
+
+		it('Should come after Edit in the image popup', () => {
+			const editor = getJodit({ uploader });
+			editor.value = `<p><img src="${PNG}" alt=""></p>`;
+
+			const edit = getButton('pencil', openPopup(editor)).closest(
+				'.jodit-toolbar-button'
+			);
+
+			expect(
+				edit.nextElementSibling.classList.contains(
+					'jodit-toolbar-button_editImage'
+				)
+			).is.true;
+		});
 	});
 
 	describe('Save', () => {
