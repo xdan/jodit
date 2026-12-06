@@ -9,7 +9,7 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
-## 4.21.1
+## 4.21.2
 
 #### :house: Internal
 
@@ -17,6 +17,15 @@
   - The editor no longer checks `IS_IE`: `beautifyHTML` defaults to `true`, `TEXT_PLAIN`, `TEXT_HTML` and `TEXT_RTF` are always the standard MIME types, and the IE paths in the sticky toolbar, the resizer, the uploader's paste handler, `$$` and `Async.promiseState` are gone. `Jodit.constants.IS_IE` remains, deprecated.
   - The ES5 build's `polyfills.js` is now empty. It is still built, so pages that load `es5/polyfills.min.js` keep working.
   - The ES5 build's CSS keeps its custom properties, as the other builds' CSS does, and has no `-ms-` prefixes.
+
+## 4.21.1
+
+#### :bug: Bug Fix
+
+- Keep the Update button's text styling when editing a link ([#1851](https://github.com/xdan/jodit/pull/1851)).
+- Avoid inserting a visible space when moving the caret out of inline formatting with the right arrow key ([#1857](https://github.com/xdan/jodit/pull/1857)).
+
+Thanks [@brendon](https://github.com/brendon).
 
 ## 4.21.0
 
