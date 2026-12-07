@@ -586,6 +586,7 @@ export class Table extends ViewComponent<IJodit> {
 		selectedCell: HTMLTableCellElement,
 		insertAfter: boolean = true
 	): void {
+		const [share, unit] = Table.__makeRoomForColumn(table);
 		const box = Table.__formalMatrix(table);
 
 		const previous = selectedCell.previousElementSibling;
@@ -636,8 +637,22 @@ export class Table extends ViewComponent<IJodit> {
 				if (cells[columnIndex].rowSpan > 1) {
 					cell.rowSpan = cells[columnIndex].rowSpan;
 				}
+
+				if (share) {
+					Table.__setWidth(cell, share, unit);
+				}
 			} else {
 				cells[columnIndex].colSpan += 1;
+
+				const width = cssInline(cells[columnIndex], 'width');
+
+				if (share && width.endsWith(unit)) {
+					Table.__setWidth(
+						cells[columnIndex],
+						parseFloat(width) + share,
+						unit
+					);
+				}
 			}
 
 			i += cells[columnIndex].rowSpan || 1;
@@ -684,6 +699,59 @@ export class Table extends ViewComponent<IJodit> {
 				);
 			}
 		});
+	}
+
+	/**
+	 * Columns that all have a width, in the same unit, leave no room for one
+	 * more. Shrinks them in proportion, and returns an even share for the new
+	 * one, with its unit. Otherwise the share is 0
+	 */
+	private static __makeRoomForColumn(
+		table: HTMLTableElement
+	): [share: number, unit: string] {
+		const widthOf = (cell: HTMLTableCellElement): string =>
+			cssInline(cell, 'width') ||
+			(attr(cell, 'width') ?? '').replace(/^\d+$/, '$&px');
+
+		const widths: string[] = [];
+
+		Table.__formalMatrix(table, (cell, row, column, colSpan) => {
+			widths[column] ||= colSpan > 1 ? '' : widthOf(cell);
+		});
+
+		const [, unit] = /\d(%|px)$/.exec(widths[0]) ?? [];
+		const total = widths.reduce((sum, width) => sum + parseFloat(width), 0);
+
+		if (!unit || !total || !widths.every(width => width.endsWith(unit))) {
+			return [0, ''];
+		}
+
+		const share = total / (widths.length + 1);
+
+		toArray(table.rows)
+			.flatMap(row => toArray(row.cells))
+			.forEach(cell => {
+				const width = widthOf(cell);
+
+				if (width.endsWith(unit)) {
+					Table.__setWidth(
+						cell,
+						parseFloat(width) * (1 - share / total),
+						unit
+					);
+				}
+			});
+
+		return [share, unit];
+	}
+
+	private static __setWidth(
+		cell: HTMLTableCellElement,
+		width: number,
+		unit: string
+	): void {
+		css(cell, 'width', Number(width.toFixed(4)) + unit);
+		attr(cell, 'width', null);
 	}
 
 	/**

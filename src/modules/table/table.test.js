@@ -352,6 +352,96 @@ describe('Tables Jodit Editor Tests', () => {
 				});
 			});
 
+			describe('In a table whose columns all have widths', () => {
+				const cell = (width, attributes = '') =>
+					`<td ${attributes} style="${width ? `width:${width}` : ''}">x</td>`;
+
+				const widths = (rows, index, insertAfter = true) => {
+					const editor = getJodit();
+					editor.value = `<table><tbody>${rows
+						.map(cells => `<tr>${cells.join('')}</tr>`)
+						.join('')}</tbody></table>`;
+					const table = editor.editor.firstChild;
+
+					editor
+						.getInstance(Jodit.modules.Table)
+						.appendColumn(
+							table,
+							table.querySelectorAll('td')[index],
+							insertAfter
+						);
+
+					return Array.from(table.rows, row =>
+						Array.from(row.cells, td => td.style.width)
+					);
+				};
+
+				it('should give the new column an even share, and shrink the others in proportion', () => {
+					expect(widths([[cell('60%'), cell('40%')]], 0)).deep.equals(
+						[['40%', '33.3333%', '26.6667%']]
+					);
+					expect(
+						widths([[cell('60%'), cell('40%')]], 0, false)
+					).deep.equals([['33.3333%', '40%', '26.6667%']]);
+					expect(
+						widths([[cell('240px'), cell('120px')]], 1)
+					).deep.equals([['160px', '80px', '120px']]);
+				});
+
+				it('should do it when one cell of each column has the width', () => {
+					expect(
+						widths(
+							[
+								[cell('50%'), cell('')],
+								[cell(''), cell('50%')]
+							],
+							1
+						)
+					).deep.equals([
+						['33.3333%', '', '33.3333%'],
+						['', '33.3333%', '33.3333%']
+					]);
+				});
+
+				it('should read and replace width attributes', () => {
+					expect(
+						widths(
+							[
+								[
+									cell('', 'width="240"'),
+									cell('', 'width="120"')
+								]
+							],
+							1
+						)
+					).deep.equals([['160px', '80px', '120px']]);
+				});
+
+				it('should widen a merged cell the new column goes through', () => {
+					expect(
+						widths(
+							[
+								[cell('50%'), cell('50%')],
+								[cell('100%', 'colspan="2"')]
+							],
+							0
+						)
+					).deep.equals([
+						['33.3333%', '33.3333%', '33.3333%'],
+						['100%']
+					]);
+				});
+
+				it('should leave the widths alone when a column has none, or they mix units', () => {
+					expect(widths([[cell('50%'), cell('')]], 0)).deep.equals([
+						['50%', '', '']
+					]);
+					expect(
+						widths([[cell('50%'), cell('50px')]], 0)
+					).deep.equals([['50%', '', '50px']]);
+				});
+			});
+
 			describe('with arguments', () => {
 				[
 					[
