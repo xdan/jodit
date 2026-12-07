@@ -614,7 +614,7 @@ export class Table extends ViewComponent<IJodit> {
 
 				const width = cssInline(like, 'width');
 
-				if (share && width.endsWith(unit)) {
+				if (share && width) {
 					Table.__setWidth(like, parseFloat(width) + share, unit);
 				}
 
@@ -710,6 +710,9 @@ export class Table extends ViewComponent<IJodit> {
 			(attr(cell, 'width') ?? '').replace(/^\d+$/, '$&px');
 
 		const widths: string[] = [];
+		const cells = toArray(table.rows)
+			.flatMap(row => toArray(row.cells))
+			.filter(widthOf);
 
 		Table.__formalMatrix(table, (cell, row, column, colSpan) => {
 			widths[column] ||= colSpan > 1 ? '' : widthOf(cell);
@@ -718,25 +721,25 @@ export class Table extends ViewComponent<IJodit> {
 		const [, unit] = /\d(%|px)$/.exec(widths[0]) ?? [];
 		const total = widths.reduce((sum, width) => sum + parseFloat(width), 0);
 
-		if (!unit || !total || !widths.every(width => width.endsWith(unit))) {
+		if (
+			!unit ||
+			!total ||
+			!widths
+				.concat(cells.map(widthOf))
+				.every(width => width.endsWith(unit))
+		) {
 			return [0, ''];
 		}
 
 		const share = total / (widths.length + 1);
 
-		toArray(table.rows)
-			.flatMap(row => toArray(row.cells))
-			.forEach(cell => {
-				const width = widthOf(cell);
-
-				if (width.endsWith(unit)) {
-					Table.__setWidth(
-						cell,
-						parseFloat(width) * (1 - share / total),
-						unit
-					);
-				}
-			});
+		cells.forEach(cell => {
+			Table.__setWidth(
+				cell,
+				parseFloat(widthOf(cell)) * (1 - share / total),
+				unit
+			);
+		});
 
 		return [share, unit];
 	}

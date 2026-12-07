@@ -513,6 +513,30 @@ describe('Tables Jodit Editor Tests', () => {
 						widths([[cell('50%'), cell('50px')]], 0)
 					).deep.equals([['50%', '', '50px']]);
 				});
+
+				it('should leave the widths alone when rows mix units', () => {
+					expect(
+						widths(
+							[
+								[cell('60%'), cell('40%')],
+								[cell('360px'), cell('240px')]
+							],
+							0
+						)
+					).deep.equals([
+						['60%', '', '40%'],
+						['360px', '', '240px']
+					]);
+					expect(
+						widths(
+							[
+								[cell('60%'), cell('40%')],
+								[cell('600px', 'colspan="2"')]
+							],
+							0
+						)
+					).deep.equals([['60%', '', '40%'], ['600px']]);
+				});
 			});
 
 			describe('with arguments', () => {
