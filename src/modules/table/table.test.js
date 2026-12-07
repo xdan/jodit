@@ -263,7 +263,7 @@ describe('Tables Jodit Editor Tests', () => {
 
 				const A =
 					'<td class="a" id="a" style="border:1px solid red;width:50%">A</td>';
-				const B = '<td bgcolor="#eeeeee" style="width:50%">B</td>';
+				const B = '<td bgcolor="#eeeeee">B</td>';
 				const C = '<td align="right" valign="top">C</td>';
 				const D = '<td>D</td>';
 				const likeA =
