@@ -337,16 +337,16 @@ describe('Link plugin', () => {
 			clickButton('link', editor);
 			const popup = getOpenedPopup(editor);
 
-			expect(
-				popup
-					.querySelector('[ref=url_input]')
-					.getAttribute('aria-label')
-			).equals('URL');
-			expect(
-				popup
-					.querySelector('[ref=content_input]')
-					.getAttribute('aria-label')
-			).equals('Text');
+			const name = ref => {
+				const input = popup.querySelector(`[ref=${ref}]`);
+
+				return popup.querySelector(
+					'#' + input.getAttribute('aria-labelledby')
+				).textContent;
+			};
+
+			expect(name('url_input')).equals('URL');
+			expect(name('content_input')).equals('Text');
 		});
 	});
 	describe('URL field (#1817)', () => {

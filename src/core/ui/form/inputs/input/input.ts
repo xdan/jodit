@@ -16,6 +16,7 @@ import type {
 } from 'jodit/types';
 import { autobind, component, debounce, watch } from 'jodit/core/decorators';
 import { Dom } from 'jodit/core/dom/dom';
+import { uniqueUid } from 'jodit/core/global';
 import { toArray } from 'jodit/core/helpers/array/to-array';
 import { attr } from 'jodit/core/helpers/utils';
 import { UIElement } from 'jodit/core/ui/element';
@@ -34,7 +35,9 @@ export class UIInput extends UIElement implements IUIInput {
 	/** @override */
 	declare nativeInput: IUIInput['nativeInput'];
 
-	private label = this.j.c.span(this.getFullElName('label'));
+	private label = this.j.c.span(this.getFullElName('label'), {
+		id: `${this.getFullElName('label')}-${uniqueUid()}`
+	});
 	private icon = this.j.c.span(this.getFullElName('icon'));
 	private clearButton = this.j.c.span(
 		this.getFullElName('clear'),
@@ -120,10 +123,12 @@ export class UIInput extends UIElement implements IUIInput {
 		if (label) {
 			Dom.before(this.wrapper, this.label);
 			this.label.innerText = this.j.i18n(label);
-			// The label is a span, so it names the input only this way
-			attr(input, 'aria-label', this.j.i18n(label));
+			// The label is a span, so it names the input only this way. An
+			// `aria-label` would be shown as a tooltip too
+			attr(input, 'aria-labelledby', this.label.id);
 		} else {
 			Dom.safeRemove(this.label);
+			attr(input, 'aria-labelledby', null);
 		}
 
 		this.updateValidators();
