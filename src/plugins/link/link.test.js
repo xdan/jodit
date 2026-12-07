@@ -465,6 +465,55 @@ describe('Link plugin', () => {
 			expect(list()).is.null;
 		});
 
+		const walk = keys =>
+			keys.map(key => {
+				press(key, document.activeElement);
+				return texts('text', [document.activeElement])[0];
+			});
+
+		it('should go up and down through the places found, and stop at the ends', () => {
+			const { popup } = withLinks('<p>|See the fees|</p>' + ANCHOR);
+			const url = popup.querySelector('[ref=url_input]');
+
+			type(url, '/pages');
+			url.focus();
+
+			expect(
+				walk([
+					'ArrowDown',
+					'ArrowDown',
+					'ArrowDown',
+					'ArrowUp',
+					'ArrowUp'
+				])
+			).deep.equals([
+				'School fees',
+				'Term dates',
+				'Term dates',
+				'School fees',
+				'School fees'
+			]);
+		});
+
+		it('should open with everything from the down arrow when nothing was found', () => {
+			const { popup } = withLinks('<p>|See the fees|</p>' + ANCHOR);
+			const url = popup.querySelector('[ref=url_input]');
+
+			type(url, 'nothing like it');
+			url.focus();
+			press('ArrowUp', url);
+
+			expect(list()).is.null;
+			expect(document.activeElement).equals(url);
+
+			expect(walk(['ArrowDown', 'ArrowDown', 'ArrowUp'])).deep.equals([
+				'School fees',
+				'Enrolment',
+				'School fees'
+			]);
+			expect(counts()).deep.equals(['3', '1']);
+		});
+
 		it('should go to the other tab with the left and right arrows', () => {
 			const { popup } = withLinks('<p>|See the fees|</p>' + ANCHOR);
 
@@ -633,6 +682,23 @@ describe('Link plugin', () => {
 				expect(popup.querySelector('[ref=content_input]').value).equals(
 					'the enrolment form'
 				);
+			});
+
+			it('should go up and down between the suggestions and the links under them', () => {
+				const { popup } = suggest(
+					'<p>|the enrolment form|</p>' + ANCHORS
+				);
+
+				popup.querySelector('[ref=url_input]').focus();
+
+				expect(
+					walk(['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp'])
+				).deep.equals([
+					'Enrolment',
+					'How to enrol',
+					'School fees',
+					'How to enrol'
+				]);
 			});
 
 			it('should offer the first under the URL field while the field is empty', () => {

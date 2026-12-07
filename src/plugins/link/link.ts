@@ -685,7 +685,8 @@ function addLinkList(
 	interface Tab extends Group {
 		tab: HTMLElement;
 		count: HTMLElement;
-		matches: number;
+		// The places the query found, or all of them
+		found: Place[];
 	}
 
 	const { c } = jodit;
@@ -759,7 +760,7 @@ function addLinkList(
 		tab.append(jodit.i18n(title), count);
 		tablist.appendChild(tab);
 
-		return { ...group, tab, count, matches: 0 };
+		return { ...group, tab, count, found: [] };
 	};
 
 	const fill = (
@@ -806,42 +807,44 @@ function addLinkList(
 	const anchors = makeTab('On this page');
 	const tabs = [links, anchors];
 	let selected = links;
+	let tabbed = false;
 
 	const places = (): Place[] => [...links.places, ...anchors.places];
 
-	const visible = (): HTMLElement[] =>
-		Array.from(
-			list.querySelectorAll<HTMLElement>('.jodit-link-anchors__item')
-		).filter(item => !item.closest('[hidden]'));
+	// The places on show, from the top down
+	const visible = (): Place[] => [
+		...(query ? [] : suggested.places),
+		...tabs
+			.filter(group => !tabbed || group === selected)
+			.flatMap(group => group.found)
+	];
 
 	// The places whose text or address holds the query, or all of them
 	const show = (q: string): boolean => {
 		query = q.trim().toLowerCase();
 
 		tabs.forEach(group => {
-			group.places.forEach(place => {
-				place.item.hidden = Boolean(
-					query &&
-					!place.text.toLowerCase().includes(query) &&
-					!place.url.toLowerCase().includes(query)
-				);
-			});
+			group.found = group.places.filter(place => {
+				const isFound =
+					place.text.toLowerCase().includes(query) ||
+					place.url.toLowerCase().includes(query);
+				place.item.hidden = !isFound;
 
-			group.matches = group.places.filter(
-				place => !place.item.hidden
-			).length;
-			group.count.textContent = String(group.matches);
+				return isFound;
+			});
+			group.count.textContent = String(group.found.length);
 		});
 
-		const tabbed = tabs.every(group => group.places.length);
+		tabbed = tabs.every(group => group.places.length);
 
 		// A tab with nothing found gives way to one with something
-		if (tabbed && !selected.matches) {
-			selected = tabs.find(group => group.matches) ?? selected;
+		if (tabbed && !selected.found.length) {
+			selected = tabs.find(group => group.found.length) ?? selected;
 		}
 
 		tabs.forEach(group => {
-			group.box.hidden = !group.matches || (tabbed && group !== selected);
+			group.box.hidden =
+				!group.found.length || (tabbed && group !== selected);
 			group.heading.hidden = tabbed;
 			attr(group.box, {
 				role: tabbed ? 'tabpanel' : 'group',
@@ -849,14 +852,14 @@ function addLinkList(
 			});
 			attr(group.tab, {
 				'aria-selected': group === selected,
-				'aria-disabled': !group.matches
+				'aria-disabled': !group.found.length
 			});
 		});
 
 		tablist.hidden = !tabbed;
 		suggested.box.hidden = Boolean(query) || !suggested.places.length;
 
-		return tabs.some(group => group.matches);
+		return tabs.some(group => group.found.length);
 	};
 
 	const open = (): void => {
@@ -886,10 +889,8 @@ function addLinkList(
 
 		attr(toggle, 'aria-expanded', true);
 		visible()
-			.find(item => attr(item, 'aria-current') === 'true')
-			?.scrollIntoView({
-				block: 'nearest'
-			});
+			.find(place => place.url === url.value)
+			?.item.scrollIntoView({ block: 'nearest' });
 	};
 
 	// Words of three letters or more, without their accents
@@ -1102,7 +1103,7 @@ function addLinkList(
 					open();
 				}
 
-				visible()[0]?.focus();
+				visible()[0]?.item.focus();
 			}
 
 			if (e.key === KEY_ESC && dropdown.isOpened) {
@@ -1116,17 +1117,17 @@ function addLinkList(
 			}
 		})
 		.on(list, 'keydown', (e: KeyboardEvent) => {
-			const items = visible();
-			const index = items.indexOf(e.target as HTMLElement);
+			const shown = visible();
+			const index = shown.findIndex(({ item }) => item === e.target);
 
 			if (e.key === KEY_DOWN || e.key === KEY_UP) {
 				e.preventDefault();
-				items[index + (e.key === KEY_DOWN ? 1 : -1)]?.focus();
+				shown[index + (e.key === KEY_DOWN ? 1 : -1)]?.item.focus();
 			}
 
 			// Left and right go to the other tab
 			const other = tabs.find(
-				group => group !== selected && group.matches
+				group => group !== selected && group.found.length
 			);
 
 			if (
@@ -1137,9 +1138,7 @@ function addLinkList(
 				e.preventDefault();
 				selected = other;
 				show(query);
-				visible()
-					.find(item => other.box.contains(item))
-					?.focus();
+				other.found[0].item.focus();
 				dropdown.updatePosition();
 			}
 
