@@ -301,6 +301,79 @@ describe('Tables Jodit Editor Tests', () => {
 					});
 				});
 
+				describe('Beside a cell that spans rows', () => {
+					const cell = (name, attributes = '') =>
+						`<td class="${name}"${attributes}>${name}</td>`;
+					const like = (name, attributes = '') =>
+						`<td class="${name}"${attributes}><br></td>`;
+					const [a, c, d, e] = ['a', 'c', 'd', 'e'].map(name =>
+						cell(name)
+					);
+					const b = cell('b', ' rowspan="2"');
+					const likeB = like('b', ' rowspan="2"');
+
+					// | a | b | c |
+					// | d | b | e |
+					[
+						[
+							'before e',
+							4,
+							false,
+							[a, b, like('c'), c],
+							[d, like('e'), e]
+						],
+						[
+							'after e',
+							4,
+							true,
+							[a, b, c, like('c')],
+							[d, e, like('e')]
+						],
+						['before b', 1, false, [a, likeB, b, c], [d, e]],
+						['after b', 1, true, [a, b, likeB, c], [d, e]],
+						[
+							'before c',
+							2,
+							false,
+							[a, b, like('c'), c],
+							[d, like('e'), e]
+						],
+						[
+							'after d',
+							3,
+							true,
+							[a, like('a'), b, c],
+							[d, like('d'), e]
+						]
+					].forEach(([name, index, insertAfter, first, second]) => {
+						it(`should add the column, and take the look, ${name}`, async () => {
+							expect(
+								await add(
+									[
+										[a, b, c],
+										[d, e]
+									],
+									index,
+									insertAfter
+								)
+							).deep.equals(
+								[first, second].map(cells =>
+									sortAttributes(row(cells))
+								)
+							);
+						});
+					});
+				});
+
+				it('should add a cell before the selected column to a row that ends there', async () => {
+					expect(await add([[A, B], [C]], 1, false)).deep.equals(
+						[
+							[A, likeB, B],
+							[C, likeC]
+						].map(cells => sortAttributes(row(cells)))
+					);
+				});
+
 				it('should not make the cells beside row headers headers', async () => {
 					const header =
 						'<th scope="row" style="border:1px solid red">A</th>';
