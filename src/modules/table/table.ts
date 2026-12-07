@@ -27,6 +27,9 @@ import { cssInline } from 'jodit/core/helpers/utils/css';
 
 const SECTIONS = new Set(['thead', 'tbody', 'tfoot'] as const);
 
+// What an added column's cells take from the selected column's
+const LOOK_ATTRIBUTES = ['class', 'style', 'align', 'valign', 'bgcolor'];
+
 const markedValue = new WeakMap<
 	HTMLElement,
 	IDictionary<string | number | null>
@@ -575,7 +578,8 @@ export class Table extends ViewComponent<IJodit> {
 	}
 
 	/**
-	 * Insert column before / after all the columns containing the selected cells
+	 * Insert column before / after all the columns containing the selected cells.
+	 * Its cells look like the selected column's, but for their width
 	 */
 	appendColumn(
 		table: HTMLTableElement,
@@ -584,23 +588,17 @@ export class Table extends ViewComponent<IJodit> {
 	): void {
 		const box = Table.__formalMatrix(table);
 
-		if (!insertAfter && Dom.isCell(selectedCell.previousElementSibling)) {
-			return this.appendColumn(
-				table,
-				selectedCell.previousElementSibling as HTMLTableCellElement,
-				true
-			);
-		}
+		const previous = selectedCell.previousElementSibling;
+		const isAfterPrevious = !insertAfter && Dom.isCell(previous);
+		const isAfter = insertAfter || isAfterPrevious;
 
-		const [, formalCol] = Table.__formalCoordinate(
+		const [, columnIndex] = Table.__formalCoordinate(
 			table,
-			selectedCell,
-			insertAfter
+			isAfterPrevious ? previous : selectedCell,
+			isAfter
 		);
 
-		const columnIndex = formalCol;
-
-		const newColumnIndex = insertAfter ? columnIndex + 1 : columnIndex;
+		const newColumnIndex = isAfter ? columnIndex + 1 : columnIndex;
 
 		for (let i = 0; i < box.length;) {
 			const cells = box[i];
@@ -622,7 +620,14 @@ export class Table extends ViewComponent<IJodit> {
 				}
 
 				Dom.append(cell, this.j.createInside.element('br'));
-				if (insertAfter) {
+
+				Table.__copyLook(
+					(isAfterPrevious && cells[newColumnIndex]) ||
+						cells[columnIndex],
+					cell
+				);
+
+				if (isAfter) {
 					Dom.after(cells[columnIndex], cell);
 				} else {
 					Dom.before(cells[columnIndex], cell);
@@ -636,6 +641,19 @@ export class Table extends ViewComponent<IJodit> {
 			}
 
 			i += cells[columnIndex].rowSpan || 1;
+		}
+	}
+
+	private static __copyLook(
+		from: HTMLTableCellElement,
+		to: HTMLTableCellElement
+	): void {
+		LOOK_ATTRIBUTES.forEach(name => attr(to, name, attr(from, name)));
+
+		to.style.removeProperty('width');
+
+		if (!attr(to, 'style')) {
+			attr(to, 'style', null);
 		}
 	}
 
