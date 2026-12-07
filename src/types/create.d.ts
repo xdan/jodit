@@ -47,6 +47,8 @@ interface ICreate {
 		children?: Children
 	): HTMLDivElement;
 
+	inertHTML(html: string): HTMLElement;
+
 	sandbox(): [HTMLElement, HTMLIFrameElement];
 
 	span(className?: string, children?: Children): HTMLSpanElement;

@@ -21,6 +21,15 @@ describe('Test Creator module', function () {
 		});
 	});
 
+	it('parses sibling nodes in an inert document before cleanup', function () {
+		const editor = getJodit();
+		const box = editor.createInside.inertHTML('before<b>middle</b>after');
+		expect(box.ownerDocument.defaultView).to.equal(null);
+		expect(box.firstChild.isConnected).to.equal(true);
+		expect(box.innerHTML).to.equal('before<b>middle</b>after');
+		expect(editor.editor.contains(box)).to.equal(false);
+	});
+
 	describe('createAttributes', function () {
 		it('Should add to all nodes some attributes', function () {
 			const editor = getJodit();

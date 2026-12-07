@@ -9,6 +9,12 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.21.2
+
+#### :bug: Bug Fix
+
+- Share inert HTML parsing through `Create.inertHTML` so editor UI can apply the existing cleanup events before inserting nodes.
+
 ## 4.21.1
 
 #### :bug: Bug Fix
