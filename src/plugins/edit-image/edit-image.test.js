@@ -231,6 +231,9 @@ describe('Edit image plugin', () => {
 	describe('Read-only', () => {
 		const original = `<p><img src="${PNG}" alt=""></p>`;
 
+		// An upload that's pending needs real promises
+		beforeEach(unmockPromise);
+
 		async function openEditor() {
 			const { editors, loadEditor } = fakeEditorModule();
 			const uploads = [];
