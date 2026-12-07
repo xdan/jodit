@@ -176,15 +176,12 @@ export class cleanHtml extends Plugin {
 	protected onBeforeSetNativeEditorValue(data: { value: string }): boolean {
 		const [sandBox, iframe] = this.j.o.cleanHTML.useIframeSandbox
 			? this.j.createInside.sandbox()
-			: [
-					// an inert document never loads sub-resources, so the
-					// images in the value are not re-requested from the
-					// server on every assignment (e.g. on each change in
-					// jodit-react). See #1237
-					this.j.od.implementation.createHTMLDocument('').body
-				];
+			: [this.j.c.inertHTML(data.value)];
 
-		sandBox.innerHTML = data.value;
+		if (iframe) {
+			sandBox.innerHTML = data.value;
+		}
+
 		this.j.e.fire('safeHTML', sandBox);
 		this.__replaceOldTags(sandBox);
 		data.value = sandBox.innerHTML;

@@ -9,7 +9,7 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
-## 4.21.2
+## 4.21.3
 
 #### :house: Internal
 
@@ -17,6 +17,16 @@
   - The editor no longer checks `IS_IE`: `beautifyHTML` defaults to `true`, `TEXT_PLAIN`, `TEXT_HTML` and `TEXT_RTF` are always the standard MIME types, and the IE paths in the sticky toolbar, the resizer, the uploader's paste handler, `$$` and `Async.promiseState` are gone. `Jodit.constants.IS_IE` remains, deprecated.
   - The ES5 build's `polyfills.js` is now empty. It is still built, so pages that load `es5/polyfills.min.js` keep working.
   - The ES5 build's CSS keeps its custom properties, as the other builds' CSS does, and has no `-ms-` prefixes.
+
+## 4.21.2
+
+#### :rocket: New Feature
+
+- Add `Create.inertHTML(html)` for plugins that need to inspect or clean markup before displaying it. It returns the body of a temporary document without a window. Callers apply cleanup explicitly. [Create module](src/core/create/README.md#parsing-html-before-insertion)
+
+#### :house: Internal
+
+- When packaging Jodit PRO, set the minimum compatible Jodit version to the core version used for that build. Previously the published dependency range always started at 4.0.1.
 
 ## 4.21.1
 
