@@ -60,6 +60,10 @@ export class editImage extends Plugin {
 		const { j } = this;
 		const o = j.o.editImage;
 
+		if (!this.isEditable(image)) {
+			return;
+		}
+
 		const container = j.c.div(
 			'jodit-edit-image',
 			j.c.span('jodit-icon_loader')
@@ -159,6 +163,10 @@ export class editImage extends Plugin {
 		}
 	}
 
+	private isEditable(image: HTMLImageElement): boolean {
+		return !this.j.o.readonly && Dom.isOrContains(this.j.editor, image);
+	}
+
 	private loadEditor(): Promise<ImageEditorModule> {
 		const { loadEditor, editorUrl } = this.j.o.editImage;
 
@@ -179,6 +187,12 @@ export class editImage extends Plugin {
 		dialog: IDialog
 	): Promise<void> {
 		const { j } = this;
+
+		if (!this.isEditable(image)) {
+			dialog.close();
+			return;
+		}
+
 		const { source } = editor.state;
 		const size = selectors.selectOutputSize(editor.state);
 		const type =
@@ -197,7 +211,8 @@ export class editImage extends Plugin {
 				return;
 			}
 
-			if (Dom.isOrContains(j.editor, image)) {
+			// It can have changed during the upload
+			if (this.isEditable(image)) {
 				keepProportions(j, image, size);
 				attr(image, 'src', baseurl + items[0].file);
 				// They were the old image's sizes

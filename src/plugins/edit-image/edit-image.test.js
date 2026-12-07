@@ -228,6 +228,78 @@ describe('Edit image plugin', () => {
 		});
 	});
 
+	describe('Read-only', () => {
+		const original = `<p><img src="${PNG}" alt=""></p>`;
+
+		async function openEditor() {
+			const { editors, loadEditor } = fakeEditorModule();
+			const uploads = [];
+			const editor = getJodit({
+				editImage: { loadEditor },
+				uploader: {
+					customUploadFunction: () =>
+						new Promise(resolve => {
+							uploads.push(() =>
+								resolve({
+									success: true,
+									data: {
+										baseurl: 'https://xdsoft.net/',
+										files: ['new.png'],
+										isImages: [true]
+									}
+								})
+							);
+						})
+				}
+			});
+
+			editor.value = original;
+			clickButton('editImage', openPopup(editor));
+			await until(() => editors[0]?.state.status === 'ready');
+
+			return { editor, uploads, imageEditor: editors[0] };
+		}
+
+		[
+			[true, original],
+			[false, '<p><img src="https://xdsoft.net/new.png" alt=""></p>']
+		].forEach(([readonly, expected]) => {
+			it(`Should ${readonly ? 'not ' : ''}change the image when the editor is ${readonly ? 'read-only' : 'editable'} once it's uploaded`, async () => {
+				const { editor, uploads, imageEditor } = await openEditor();
+
+				clickButton('save', getOpenedDialog(editor));
+				await until(() => uploads.length);
+
+				editor.setReadOnly(readonly);
+				uploads[0]();
+				await until(() => imageEditor.destroyed);
+
+				expect(editor.value).equals(expected);
+			});
+		});
+
+		it('Should not upload when the editor is read-only on Save', async () => {
+			const { editor, uploads, imageEditor } = await openEditor();
+
+			editor.setReadOnly(true);
+			clickButton('save', getOpenedDialog(editor));
+			await until(() => imageEditor.destroyed);
+
+			expect(imageEditor.exported).is.undefined;
+			expect(uploads).has.length(0);
+			expect(editor.value).equals(original);
+		});
+
+		it('Should not open', () => {
+			const editor = getJodit({ uploader, readonly: true });
+			editor.value = original;
+
+			editor.e.fire('editImage', editor.editor.querySelector('img'));
+
+			expect(getOpenedDialog(editor)).is.null;
+		});
+	});
+
 	describe('Cancel', () => {
 		it('Should leave the image as it was', async () => {
 			const { editors, loadEditor } = fakeEditorModule();

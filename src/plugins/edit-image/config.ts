@@ -8,13 +8,7 @@
  * @module plugins/edit-image
  */
 
-import type { IControlType, IJodit } from 'jodit/types';
-import { Dom } from 'jodit/core/dom/dom';
-import { isString } from 'jodit/core/helpers/checker/is-string';
 import { Config } from 'jodit/config';
-
-// The button goes in the image popup's list
-import 'jodit/plugins/inline-popup/config/config';
 
 import type { EditImageOptions } from './interface';
 
@@ -36,23 +30,3 @@ Config.prototype.editImage = {
 	dialogWidth: '85%',
 	dialogHeight: '85%'
 };
-
-const img = Config.prototype.popup.img as Array<IControlType | string>;
-
-img.splice(
-	img.findIndex(button => !isString(button) && button.name === 'pencil') + 1,
-	0,
-	{
-		name: 'editImage',
-		icon: 'crop',
-		tooltip: 'Edit image',
-		// Asks the plugin, so the button goes when it's disabled
-		isVisible: (editor: IJodit): boolean =>
-			editor.e.fire('canEditImage') === true,
-		exec: (editor: IJodit, image): void => {
-			if (Dom.isTag(image, 'img')) {
-				editor.e.fire('editImage', image);
-			}
-		}
-	} as IControlType
-);
