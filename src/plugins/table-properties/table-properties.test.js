@@ -304,6 +304,107 @@ describe('Table properties plugin', () => {
 			});
 		});
 
+		it('Should keep the widths of a border attribute', () => {
+			[
+				[
+					'border="5"',
+					{ borderColor: 'red' },
+					'5px solid red',
+					'1px solid red'
+				],
+				[
+					'border="5"',
+					{ borderStyle: 'dashed' },
+					'5px dashed',
+					'1px dashed'
+				],
+				['border="5"', { borderWidth: '2' }, '2px solid', '2px solid'],
+				[
+					'border',
+					{ borderColor: 'red' },
+					'1px solid red',
+					'1px solid red'
+				],
+				[
+					'border="0"',
+					{ borderColor: 'red' },
+					'1px solid red',
+					'1px solid red'
+				],
+				[
+					'border="5" style="border-color: red"',
+					{ borderColor: '' },
+					'5px solid',
+					'1px solid'
+				]
+			].forEach(([attributes, changes, outer, inner]) => {
+				const editor = setValue(table(grid(1, 1), ' ' + attributes));
+				change(editor, changes);
+
+				const elm = editor.editor.firstChild;
+				expect(elm.hasAttribute('border')).is.false;
+				expect(border(elm, 'top')).equals(outer);
+				expect(border(find(editor, '00'), 'top')).equals(inner);
+				editor.destruct();
+			});
+		});
+
+		it('Should only give a width to a border that did not show', () => {
+			[
+				['border-style: solid', { borderColor: 'red' }, 'solid red'],
+				['border-style: solid', { borderStyle: 'dotted' }, 'dotted'],
+				[
+					'border: none',
+					{ borderStyle: 'solid' },
+					'1px solid currentcolor'
+				],
+				[
+					'border: 0',
+					{ borderStyle: 'solid' },
+					'1px solid currentcolor'
+				],
+				[
+					'border: 0',
+					{ borderStyle: 'solid', borderWidth: '2' },
+					'2px solid currentcolor'
+				]
+			].forEach(([style, changes, expected]) => {
+				const editor = setValue(table([[td('00', style)]]));
+				change(editor, changes);
+				expect(border(find(editor, '00'), 'top').toLowerCase()).equals(
+					expected
+				);
+				editor.destruct();
+			});
+		});
+
+		it('Should leave an emptied width or color unset', () => {
+			[
+				['border: 2px solid red', { borderWidth: '' }, 'solid red'],
+				['border: 2px solid red', { borderColor: '' }, '2px solid'],
+				[
+					'border: 2px solid red',
+					{ borderWidth: '', borderColor: 'blue' },
+					'solid blue'
+				],
+				[
+					'border-width: 2px; border-color: red',
+					{ borderWidth: '' },
+					'red'
+				]
+			].forEach(([style, changes, expected]) => {
+				const editor = setValue(
+					table([[td('00', style)]], ` style="${style}"`)
+				);
+				change(editor, changes);
+				expect(border(find(editor, '00'), 'top')).equals(expected);
+				expect(border(editor.editor.firstChild, 'top')).equals(
+					expected
+				);
+				editor.destruct();
+			});
+		});
+
 		it('Should leave out what a border shorthand did not set', () => {
 			['solid', 'none'].forEach(borderStyle => {
 				const editor = setValue(

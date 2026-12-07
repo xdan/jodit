@@ -217,8 +217,22 @@ export const readBorder = (cells: Cell[], table: HTMLTableElement): Values =>
 export const changesBorder = (changes: Changes): boolean =>
 	PARTS.some(part => `border${part}` in changes);
 
-/** @private */
-export function writeBorder(elm: HTMLElement, changes: Changes): void {
+// The widths `border: none` and `border: 0` leave on a border that doesn't show
+const HIDDEN_WIDTH = /^(medium|0px)$/;
+
+/**
+ * A border that shows keeps its width, unless that's among the changes. A new
+ * one is solid and 1px, where the changes don't say
+ * @param oldWidth - What the table's `border` attribute gives the element
+ * @private
+ */
+export function writeBorder(
+	elm: HTMLElement,
+	changes: Changes,
+	oldWidth: string
+): void {
+	const adds = PARTS.some(part => changes[`border${part}`]);
+
 	// A `border` shorthand sets it too, and an image would hide the border
 	writeStyle(elm, 'border-image', '');
 
@@ -227,6 +241,16 @@ export function writeBorder(elm: HTMLElement, changes: Changes): void {
 			cssInline(elm, property(side, part));
 		const write = (part: Part, value: string): void =>
 			writeStyle(elm, property(side, part), value);
+
+		const oldStyle = read('Style');
+		const shows = oldStyle ? !isNone(oldStyle) : oldWidth !== '';
+
+		if (shows) {
+			write('Style', oldStyle || 'solid');
+			write('Width', read('Width') || oldWidth);
+		} else if (HIDDEN_WIDTH.test(read('Width'))) {
+			write('Width', '');
+		}
 
 		PARTS.forEach(part => {
 			const value = changes[`border${part}`];
@@ -242,10 +266,12 @@ export function writeBorder(elm: HTMLElement, changes: Changes): void {
 			write('Width', '');
 			write('Color', '');
 			write('Style', style && 'none');
-		} else if (style || read('Width') || read('Color')) {
-			// Without a style there is no border, and without a width it's 3px
+		} else if (!shows && adds) {
 			write('Style', style || 'solid');
-			write('Width', read('Width') || '1px');
+
+			if (changes.borderWidth !== '') {
+				write('Width', read('Width') || '1px');
+			}
 		}
 	});
 }

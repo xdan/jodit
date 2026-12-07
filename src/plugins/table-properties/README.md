@@ -33,6 +33,8 @@ Only the fields that are changed are written, as inline styles, in one history s
 
 The border is given to the table and to all its cells, but not to a table inside one of them. When the cells have no border of their own, the dialog shows the table's.
 
+A border that shows keeps its width until the "Width" field is changed, and the widths of an old `border` attribute are kept as styles. Without a style or width of its own, a new border is solid and 1px. Emptying "Width" leaves the width to the page, or to the browser, which makes it 3px.
+
 ### Alignment
 
 "Display" is for a table at the left or right. "Block" keeps the text above and below the table, and writes side margins, as "Center" does. "Inline" writes a `float`, so the text that follows goes beside the table.

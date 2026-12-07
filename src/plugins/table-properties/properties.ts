@@ -127,7 +127,15 @@ export function writeTable(
 	// The cells draw most of a table's lines, and all of them when its borders
 	// are collapsed
 	if (changesBorder(changes)) {
+		// The attribute is the outer line's width. Any but 0 gives the cells
+		// 1px, and so does one without a number, as in `<table border>`
+		const size = parseInt(attr(table, 'border') ?? '0', 10);
+		const oldWidth = isNaN(size) ? 1 : size;
+
 		attr(table, 'border', null);
-		[table, ...ownCells(table)].forEach(elm => writeBorder(elm, changes));
+		writeBorder(table, changes, oldWidth ? oldWidth + 'px' : '');
+		ownCells(table).forEach(cell =>
+			writeBorder(cell, changes, oldWidth ? '1px' : '')
+		);
 	}
 }

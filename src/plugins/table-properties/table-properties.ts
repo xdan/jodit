@@ -18,12 +18,12 @@ import { markOwner } from 'jodit/core/helpers/utils/utils';
 import { Plugin } from 'jodit/core/plugin/plugin';
 import { Button } from 'jodit/core/ui/button';
 import { focusFormField } from 'jodit/core/ui/helpers/focus-form-field';
-
-import './config';
+import { Icon } from 'jodit/core/ui/icon';
 
 import type { Changes, Field, Values } from './interface';
 import { createForm } from './ui/form';
 import { readTable, tableFields, writeTable } from './properties';
+import tableIcon from './table.svg';
 
 /**
  * A dialog for the size, alignment, borders and background of a table. The cell
@@ -40,6 +40,7 @@ export class tableProperties extends Plugin {
 	/** @override */
 	protected override beforeDestruct(): void {}
 
+	/** Shows the button in the cell popup */
 	@watch(':canEditTable')
 	protected onCanEditTable(): boolean {
 		return true;
@@ -131,5 +132,7 @@ export class tableProperties extends Plugin {
 		focusFormField(dialog.container);
 	}
 }
+
+Icon.set('tableProperties', tableIcon);
 
 pluginSystem.add('tableProperties', tableProperties);
