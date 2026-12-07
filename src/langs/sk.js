@@ -249,5 +249,15 @@ module.exports = {
 	'Start at...': 'Začať od...',
 	'Start numbering at': 'Začať číslovanie od',
 	'Number for the first item': 'Číslo prvej položky',
-	Close: 'Zavrieť'
+	Close: 'Zavrieť',
+	'Table properties': 'Vlastnosti tabuľky',
+	Color: 'Farba',
+	'No border': 'Bez orámovania',
+	Solid: 'Plné',
+	Dashed: 'Čiarkované',
+	Dotted: 'Bodkované',
+	Display: 'Zobrazenie',
+	Inline: 'V texte',
+	Block: 'Blok',
+	'Invalid value': 'Neplatná hodnota'
 };

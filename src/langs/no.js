@@ -250,5 +250,15 @@ module.exports = {
 	'Start at...': 'Start på...',
 	'Start numbering at': 'Start nummereringen på',
 	'Number for the first item': 'Nummer for første punkt',
-	Close: 'Lukk'
+	Close: 'Lukk',
+	'Table properties': 'Tabellegenskaper',
+	Color: 'Farge',
+	'No border': 'Ingen kantlinje',
+	Solid: 'Heltrukken',
+	Dashed: 'Stiplet',
+	Dotted: 'Prikket',
+	Display: 'Visning',
+	Inline: 'I teksten',
+	Block: 'Blokk',
+	'Invalid value': 'Ugyldig verdi'
 };

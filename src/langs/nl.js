@@ -243,5 +243,15 @@ module.exports = {
 	'Start at...': 'Beginnen bij...',
 	'Start numbering at': 'Nummering beginnen bij',
 	'Number for the first item': 'Nummer van het eerste item',
-	Close: 'Sluiten'
+	Close: 'Sluiten',
+	'Table properties': 'Tabeleigenschappen',
+	Color: 'Kleur',
+	'No border': 'Geen rand',
+	Solid: 'Doorgetrokken',
+	Dashed: 'Gestreept',
+	Dotted: 'Gestippeld',
+	Display: 'Weergave',
+	Inline: 'Inline',
+	Block: 'Blok',
+	'Invalid value': 'Ongeldige waarde'
 };

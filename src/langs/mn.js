@@ -244,5 +244,15 @@ module.exports = {
 	'Start at...': 'Эхлэх дугаар...',
 	'Start numbering at': 'Дугаарлалт эхлэх',
 	'Number for the first item': 'Эхний зүйлийн дугаар',
-	Close: 'Хаах'
+	Close: 'Хаах',
+	'Table properties': 'Хүснэгтийн шинж чанар',
+	Color: 'Өнгө',
+	'No border': 'Хүрээгүй',
+	Solid: 'Үргэлжилсэн',
+	Dashed: 'Тасархай',
+	Dotted: 'Цэгтэй',
+	Display: 'Харагдац',
+	Inline: 'Текст дотор',
+	Block: 'Блок',
+	'Invalid value': 'Буруу утга'
 };

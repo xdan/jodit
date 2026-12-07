@@ -242,5 +242,15 @@ module.exports = {
 	'Start at...': 'Mulai dari...',
 	'Start numbering at': 'Mulai penomoran dari',
 	'Number for the first item': 'Nomor untuk item pertama',
-	Close: 'Tutup'
+	Close: 'Tutup',
+	'Table properties': 'Properti tabel',
+	Color: 'Warna',
+	'No border': 'Tanpa batas',
+	Solid: 'Solid',
+	Dashed: 'Garis putus-putus',
+	Dotted: 'Titik-titik',
+	Display: 'Tampilan',
+	Inline: 'Sebaris',
+	Block: 'Blok',
+	'Invalid value': 'Nilai tidak valid'
 };

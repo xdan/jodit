@@ -251,5 +251,15 @@ module.exports = {
 	'Start at...': 'Börja på...',
 	'Start numbering at': 'Börja numreringen på',
 	'Number for the first item': 'Nummer för första punkten',
-	Close: 'Stäng'
+	Close: 'Stäng',
+	'Table properties': 'Tabellegenskaper',
+	Color: 'Färg',
+	'No border': 'Ingen kantlinje',
+	Solid: 'Heldragen',
+	Dashed: 'Streckad',
+	Dotted: 'Prickad',
+	Display: 'Visning',
+	Inline: 'I texten',
+	Block: 'Block',
+	'Invalid value': 'Ogiltigt värde'
 };

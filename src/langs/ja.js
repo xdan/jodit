@@ -246,5 +246,15 @@ module.exports = {
 	'Start at...': '開始番号...',
 	'Start numbering at': '番号の開始値',
 	'Number for the first item': '最初の項目の番号',
-	Close: '閉じる'
+	Close: '閉じる',
+	'Table properties': '表のプロパティ',
+	Color: '色',
+	'No border': '枠線なし',
+	Solid: '実線',
+	Dashed: '破線',
+	Dotted: '点線',
+	Display: '表示',
+	Inline: 'インライン',
+	Block: 'ブロック',
+	'Invalid value': '無効な値です'
 };

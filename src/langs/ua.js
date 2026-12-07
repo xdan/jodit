@@ -241,5 +241,15 @@ module.exports = {
 	'Start at...': 'Почати з...',
 	'Start numbering at': 'Почати нумерацію з',
 	'Number for the first item': 'Номер першого пункту',
-	Close: 'Закрити'
+	Close: 'Закрити',
+	'Table properties': 'Властивості таблиці',
+	Color: 'Колір',
+	'No border': 'Без межі',
+	Solid: 'Суцільна',
+	Dashed: 'Штрихова',
+	Dotted: 'Пунктирна',
+	Display: 'Відображення',
+	Inline: 'У тексті',
+	Block: 'Блок',
+	'Invalid value': 'Неприпустиме значення'
 };

@@ -248,5 +248,15 @@ module.exports = {
 	'Start at...': 'Aloita numerosta...',
 	'Start numbering at': 'Aloita numerointi numerosta',
 	'Number for the first item': 'Ensimmäisen kohdan numero',
-	Close: 'Sulje'
+	Close: 'Sulje',
+	'Table properties': 'Taulukon ominaisuudet',
+	Color: 'Väri',
+	'No border': 'Ei reunaviivaa',
+	Solid: 'Yhtenäinen',
+	Dashed: 'Katkoviiva',
+	Dotted: 'Pisteviiva',
+	Display: 'Näyttötapa',
+	Inline: 'Tekstissä',
+	Block: 'Lohko',
+	'Invalid value': 'Virheellinen arvo'
 };

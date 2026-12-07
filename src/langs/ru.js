@@ -242,5 +242,15 @@ module.exports = {
 	'Start at...': 'Начать с...',
 	'Start numbering at': 'Начать нумерацию с',
 	'Number for the first item': 'Номер первого пункта',
-	Close: 'Закрыть'
+	Close: 'Закрыть',
+	'Table properties': 'Свойства таблицы',
+	Color: 'Цвет',
+	'No border': 'Без границы',
+	Solid: 'Сплошная',
+	Dashed: 'Штриховая',
+	Dotted: 'Пунктирная',
+	Display: 'Отображение',
+	Inline: 'В тексте',
+	Block: 'Блок',
+	'Invalid value': 'Недопустимое значение'
 };

@@ -243,5 +243,15 @@ module.exports = {
 	'Start at...': 'Kezdőszám...',
 	'Start numbering at': 'Számozás kezdőértéke',
 	'Number for the first item': 'Az első elem száma',
-	Close: 'Bezárás'
+	Close: 'Bezárás',
+	'Table properties': 'Táblázat tulajdonságai',
+	Color: 'Szín',
+	'No border': 'Nincs szegély',
+	Solid: 'Folytonos',
+	Dashed: 'Szaggatott',
+	Dotted: 'Pontozott',
+	Display: 'Megjelenítés',
+	Inline: 'Szövegben',
+	Block: 'Blokk',
+	'Invalid value': 'Érvénytelen érték'
 };

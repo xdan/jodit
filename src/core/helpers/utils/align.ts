@@ -16,8 +16,11 @@ import { clearCenterAlign, css, cssInline } from 'jodit/core/helpers/utils/css';
 import { getCaptionedImage } from 'jodit/core/helpers/utils/image-caption';
 import { getWrappedMedia } from 'jodit/core/helpers/utils/media-wrapper';
 
-// The sets of class names an alignment lists, the first being the one to write
-const classSets = (value?: string | string[]): string[][] =>
+/**
+ * The sets of class names an alignment lists in `alignClasses`, the first being
+ * the one to write
+ */
+export const alignClassSets = (value?: string | string[]): string[][] =>
 	(isArray(value) ? value : [value ?? ''])
 		.map(set => set.split(/\s+/).filter(Boolean))
 		.filter(set => set.length);
@@ -56,7 +59,7 @@ export function hAlignElement(
 	if (classes) {
 		clearHAlign(image, classes);
 		image.classList.add(
-			...(classSets(classes[align || 'normal'])[0] ?? [])
+			...(alignClassSets(classes[align || 'normal'])[0] ?? [])
 		);
 
 		return;
@@ -100,7 +103,7 @@ export function clearHAlign(
 
 	if (classes) {
 		Object.values(classes).forEach(value =>
-			classSets(value).forEach(set => elm.classList.remove(...set))
+			alignClassSets(value).forEach(set => elm.classList.remove(...set))
 		);
 	}
 
@@ -121,7 +124,7 @@ export function getHAlign(
 	if (classes) {
 		for (const align of ['left', 'right', 'center', 'normal'] as const) {
 			if (
-				classSets(classes[align]).some(set =>
+				alignClassSets(classes[align]).some(set =>
 					set.every(name => elm.classList.contains(name))
 				)
 			) {

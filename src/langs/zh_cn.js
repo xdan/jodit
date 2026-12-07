@@ -241,5 +241,15 @@ module.exports = {
 	'Start at...': '起始于...',
 	'Start numbering at': '编号起始值',
 	'Number for the first item': '第一项的编号',
-	Close: '关闭'
+	Close: '关闭',
+	'Table properties': '表格属性',
+	Color: '颜色',
+	'No border': '无边框',
+	Solid: '实线',
+	Dashed: '虚线',
+	Dotted: '点线',
+	Display: '显示方式',
+	Inline: '行内',
+	Block: '块级',
+	'Invalid value': '无效的值'
 };
