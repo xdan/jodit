@@ -98,6 +98,13 @@ export class Create implements ICreate {
 		return div;
 	}
 
+	// Parse without loading resources or upgrading custom elements in the editor document.
+	inertHTML(html: string): HTMLElement {
+		const body = this.doc.implementation.createHTMLDocument('').body;
+		body.innerHTML = html;
+		return body;
+	}
+
 	sandbox(): [HTMLElement, HTMLIFrameElement] {
 		const iframe = this.element('iframe', { sandbox: 'allow-same-origin' });
 		Dom.append(this.doc.body, iframe);

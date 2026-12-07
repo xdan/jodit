@@ -5,6 +5,7 @@
  */
 
 import * as fs from 'fs';
+import { createRequire } from 'module';
 import * as path from 'path';
 import { replaceInFileSync } from 'replace-in-file';
 
@@ -13,8 +14,12 @@ if (!fs.existsSync(cwd) || !fs.statSync(cwd).isDirectory()) {
 	throw new Error('Invalid directory');
 }
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const packageJson = require(path.resolve(cwd, 'package.json'));
+const requirePackage = createRequire(path.join(cwd, 'package.json'));
+const packageJson = requirePackage('./package.json');
+const dependencies = { ...packageJson.dependencies };
+if (packageJson.name !== 'jodit') {
+	dependencies.jodit = '^' + requirePackage('jodit/package.json').version;
+}
 
 fs.writeFileSync(
 	path.join(cwd, 'build/package.json'),
@@ -25,14 +30,7 @@ fs.writeFileSync(
 			module: 'esm/index.js',
 			types: 'types/index.d.ts',
 			scripts: {},
-			dependencies: {
-				...packageJson.dependencies,
-				...(packageJson.name !== 'jodit'
-					? {
-							jodit: '^4.0.1'
-						}
-					: {})
-			},
+			dependencies,
 			devDependencies: {}
 		},
 		null,

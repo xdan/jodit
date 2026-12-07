@@ -89,12 +89,12 @@ const editor = Jodit.make('#editor', {
 ### `cleanHTML.useIframeSandbox`
 - **Type**: `boolean`
 - **Default**: `false`
-- **Description**: Use iframe sandbox for safer HTML testing (slower)
+- **Description**: Selects where Jodit parses an HTML value assigned to the editor. By default it uses a temporary document without a window. Set this option to `true` to parse in a sandboxed iframe. The option selects the parsing environment. The `cleanHTML` filters control which markup is kept. [Create module](../../core/create/README.md#parsing-html-before-insertion)
 
 ```javascript
 const editor = Jodit.make('#editor', {
   cleanHTML: {
-    useIframeSandbox: true // Extra security, reduced performance
+    useIframeSandbox: true
   }
 });
 ```

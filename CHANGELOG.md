@@ -9,6 +9,16 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.21.2
+
+#### :rocket: New Feature
+
+- Add `Create.inertHTML(html)` for plugins that need to inspect or clean markup before displaying it. It returns the body of a temporary document without a window. Callers apply cleanup explicitly. [Create module](src/core/create/README.md#parsing-html-before-insertion)
+
+#### :house: Internal
+
+- When packaging Jodit PRO, set the minimum compatible Jodit version to the core version used for that build. Previously the published dependency range always started at 4.0.1.
+
 ## 4.21.1
 
 #### :bug: Bug Fix

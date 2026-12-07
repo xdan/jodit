@@ -63,3 +63,21 @@ To create DOM elements from text, you should also use this module:
 const p = jodit.createInside.fromHTML('<p>text</p>');
 jodit.s.insertNode(p);
 ```
+
+## Parsing HTML before insertion
+
+`editor.create.inertHTML(html)` returns the `body` of a new HTML document without a window. It preserves top-level text and sibling elements. Scripts in the input cannot run during parsing. The returned nodes still carry the input's attributes, including inline event handlers.
+
+To apply the editor's configured cleanup before displaying markup in a preview:
+
+```js
+const preview = editor.create.div();
+const body = editor.create.inertHTML('<p>First</p><p>Second</p>');
+editor.e.fire('safeHTML', body);
+editor.e.fire('cleanHTML', body);
+Jodit.modules.Dom.moveContent(body, preview);
+```
+
+The `clean-html` plugin handles both events. If it is disabled, its filters do not run. After the move, the nodes belong to the preview's document. The temporary document can be garbage-collected when no references to it remain.
+
+Use `editor.create.sandbox()` when you need an actual sandboxed iframe with its own window. It returns `[body, iframe]`. Remove the iframe after use with `Jodit.modules.Dom.safeRemove(iframe)`.
