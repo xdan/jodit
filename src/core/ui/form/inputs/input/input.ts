@@ -120,18 +120,36 @@ export class UIInput extends UIElement implements IUIInput {
 			Dom.safeRemove(this.icon);
 		}
 
+		const hadLabel = Boolean(this.label.parentNode);
+
 		if (label) {
 			Dom.before(this.wrapper, this.label);
 			this.label.innerText = this.j.i18n(label);
-			// The label is a span, so it names the input only this way. An
-			// `aria-label` would be shown as a tooltip too
-			attr(input, 'aria-labelledby', this.label.id);
 		} else {
 			Dom.safeRemove(this.label);
-			attr(input, 'aria-labelledby', null);
+		}
+
+		if (hadLabel !== Boolean(label)) {
+			this.__toggleLabelId(!hadLabel);
 		}
 
 		this.updateValidators();
+	}
+
+	/**
+	 * The label is a span, so it names the input only by its id. An
+	 * `aria-label` would be shown as a tooltip too. Other ids are kept
+	 */
+	private __toggleLabelId(add: boolean): void {
+		const ids = (attr(this.nativeInput, 'aria-labelledby') ?? '')
+			.split(/\s+/)
+			.filter(id => id && id !== this.label.id);
+
+		if (add) {
+			ids.push(this.label.id);
+		}
+
+		attr(this.nativeInput, 'aria-labelledby', ids.join(' ') || null);
 	}
 
 	protected updateValidators(): void {
