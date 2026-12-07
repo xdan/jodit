@@ -370,6 +370,19 @@ describe('Link plugin', () => {
 			expect(isOpen(popup)).is.true;
 		});
 
+		it('should give the arrow a title only with useNativeTooltip', () => {
+			[true, false].forEach(useNativeTooltip => {
+				const { popup } = openLinkFor('<p>|See the fees|</p>', {
+					useNativeTooltip,
+					link: { list: LINKS }
+				});
+
+				expect(toggle(popup).title).equals(
+					useNativeTooltip ? 'Choose a link' : ''
+				);
+			});
+		});
+
 		it('should show the arrow for links alone, in a document with no anchors, under a heading', () => {
 			const { popup } = withLinks('<p>|See the fees|</p>');
 

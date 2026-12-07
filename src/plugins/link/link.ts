@@ -982,7 +982,11 @@ function addLinkList(
 		const label = jodit.i18n(
 			links.places.length ? 'Choose a link' : 'Link to an anchor'
 		);
-		attr(toggle, { title: label, 'aria-label': label });
+		attr(toggle, {
+			// Jodit's own tooltip shows the `aria-label`
+			title: jodit.o.useNativeTooltip ? label : null,
+			'aria-label': label
+		});
 		url.placeholder = jodit.i18n('Search or paste a link');
 
 		if (!toggle.isConnected) {
