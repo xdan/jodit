@@ -588,60 +588,59 @@ export class Table extends ViewComponent<IJodit> {
 	): void {
 		const box = Table.__formalMatrix(table);
 
-		const previous = selectedCell.previousElementSibling;
-		const isAfterPrevious = !insertAfter && Dom.isCell(previous);
-		const isAfter = insertAfter || isAfterPrevious;
-
-		const [, columnIndex] = Table.__formalCoordinate(
+		const [, column] = Table.__formalCoordinate(
 			table,
-			isAfterPrevious ? previous : selectedCell,
-			isAfter
+			selectedCell,
+			insertAfter
 		);
 
-		const newColumnIndex = isAfter ? columnIndex + 1 : columnIndex;
+		const newColumn = insertAfter ? column + 1 : column;
 
-		for (let i = 0; i < box.length;) {
-			const cells = box[i];
+		toArray(table.rows).forEach((row, i) => {
+			const cells = box[i] ?? [];
+			const selected = cells[column];
 
-			if (
-				cells[columnIndex] !== cells[newColumnIndex] ||
-				columnIndex === newColumnIndex
-			) {
-				// A header row's cell is a header cell, as `toggleHeaderRow` makes them
-				const header = Dom.isTag(
-					cells[columnIndex].parentElement?.parentElement,
-					'thead'
-				);
+			// A row can end just before the selected column
+			const like = selected ?? cells[newColumn - 1];
 
-				const cell = this.j.createInside.element(header ? 'th' : 'td');
-
-				if (header) {
-					attr(cell, 'scope', 'col');
-				}
-
-				Dom.append(cell, this.j.createInside.element('br'));
-
-				Table.__copyLook(
-					(isAfterPrevious && cells[newColumnIndex]) ||
-						cells[columnIndex],
-					cell
-				);
-
-				if (isAfter) {
-					Dom.after(cells[columnIndex], cell);
-				} else {
-					Dom.before(cells[columnIndex], cell);
-				}
-
-				if (cells[columnIndex].rowSpan > 1) {
-					cell.rowSpan = cells[columnIndex].rowSpan;
-				}
-			} else {
-				cells[columnIndex].colSpan += 1;
+			// A cell that spans rows is handled in its first row
+			if (!like || (selected && selected.parentNode !== row)) {
+				return;
 			}
 
-			i += cells[columnIndex].rowSpan || 1;
-		}
+			if (cells[newColumn - 1] === cells[newColumn]) {
+				like.colSpan += 1;
+				return;
+			}
+
+			// A header row's cell is a header cell, as `toggleHeaderRow` makes them
+			const header = Dom.isTag(row.parentElement, 'thead');
+
+			const cell = this.j.createInside.element(header ? 'th' : 'td');
+
+			if (header) {
+				attr(cell, 'scope', 'col');
+			}
+
+			Dom.append(cell, this.j.createInside.element('br'));
+
+			Table.__copyLook(like, cell);
+
+			if (!selected) {
+				Dom.append(row, cell);
+				return;
+			}
+
+			if (insertAfter) {
+				Dom.after(selected, cell);
+			} else {
+				Dom.before(selected, cell);
+			}
+
+			if (selected.rowSpan > 1) {
+				cell.rowSpan = selected.rowSpan;
+			}
+		});
 	}
 
 	private static __copyLook(
