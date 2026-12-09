@@ -311,9 +311,7 @@ export class link extends Plugin {
 				!url_input.value.trim()
 			) {
 				url_input.value = guessUrlFromText(
-					contentMode === 'html'
-						? stripTags(content_input.value, jodit.ed)
-						: content_input.value
+					getLinkText(jodit, content_input.value)
 				);
 			}
 
@@ -653,6 +651,15 @@ const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock']);
 
 pluginSystem.add('link', link);
 
+function getLinkText(jodit: IJodit, value: string): string {
+	if (jodit.o.link.contentMode !== 'html') {
+		return value;
+	}
+
+	const parsed = jodit.createInside.inertHTML(value);
+	return stripTags(parsed, parsed.ownerDocument);
+}
+
 /**
  * A dropdown arrow in the URL field that lists the document's anchors, by the
  * words after them, and the links in `link.list`, in a tab each when there are
@@ -927,10 +934,7 @@ function addLinkList(
 		});
 		suggested.places = [];
 
-		const text =
-			jodit.o.link.contentMode === 'html'
-				? stripTags(content.value, jodit.ed)
-				: content.value;
+		const text = getLinkText(jodit, content.value);
 		const wanted = isImage ? [] : Array.from(new Set(words(text)));
 		const all = places().map(place => ({ place, own: words(place.text) }));
 		const has = (own: string[], word: string): boolean =>
