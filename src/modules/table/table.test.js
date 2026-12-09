@@ -238,6 +238,158 @@ describe('Tables Jodit Editor Tests', () => {
 		});
 
 		describe('appendColumn', () => {
+			describe('In a table whose cells have styles', () => {
+				const row = cells => `<tr>${cells.join('')}</tr>`;
+				const add = async (rows, index, insertAfter) => {
+					const editor = getJodit({
+						cleanHTML: { fillEmptyParagraph: true }
+					});
+					editor.value = `<table><tbody>${rows.map(row).join('')}</tbody></table>`;
+
+					editor
+						.getInstance(Jodit.modules.Table)
+						.appendColumn(
+							editor.editor.firstChild,
+							editor.editor.querySelectorAll('td,th')[index],
+							insertAfter
+						);
+
+					await waitingForEvent(editor, 'finishedCleanHTMLWorker');
+
+					return sortAttributes(editor.value)
+						.replace(/<\/?(table|tbody)>/g, '')
+						.split(/(?=<tr>)/);
+				};
+
+				const A =
+					'<td class="a" id="a" style="border:1px solid red;width:50%">A</td>';
+				const B = '<td bgcolor="#eeeeee">B</td>';
+				const C = '<td align="right" valign="top">C</td>';
+				const D = '<td>D</td>';
+				const likeA =
+					'<td class="a" style="border:1px solid red"><br></td>';
+				const likeB = '<td bgcolor="#eeeeee"><br></td>';
+				const likeC = '<td align="right" valign="top"><br></td>';
+				const likeD = '<td><br></td>';
+
+				[
+					['after the first', 0, true, 1, likeA, likeC],
+					['after the last', 1, true, 2, likeB, likeD],
+					['before the first', 0, false, 0, likeA, likeC],
+					['before the last', 1, false, 1, likeB, likeD]
+				].forEach(([name, index, insertAfter, at, first, second]) => {
+					it(`should take the selected column's look, but not its widths or ids, ${name}`, async () => {
+						const expected = [
+							[A, B],
+							[C, D]
+						];
+						expected[0].splice(at, 0, first);
+						expected[1].splice(at, 0, second);
+
+						expect(
+							await add(
+								[
+									[A, B],
+									[C, D]
+								],
+								index,
+								insertAfter
+							)
+						).deep.equals(
+							expected.map(cells => sortAttributes(row(cells)))
+						);
+					});
+				});
+
+				describe('Beside a cell that spans rows', () => {
+					const cell = (name, attributes = '') =>
+						`<td class="${name}"${attributes}>${name}</td>`;
+					const like = (name, attributes = '') =>
+						`<td class="${name}"${attributes}><br></td>`;
+					const [a, c, d, e] = ['a', 'c', 'd', 'e'].map(name =>
+						cell(name)
+					);
+					const b = cell('b', ' rowspan="2"');
+					const likeB = like('b', ' rowspan="2"');
+
+					// | a | b | c |
+					// | d | b | e |
+					[
+						[
+							'before e',
+							4,
+							false,
+							[a, b, like('c'), c],
+							[d, like('e'), e]
+						],
+						[
+							'after e',
+							4,
+							true,
+							[a, b, c, like('c')],
+							[d, e, like('e')]
+						],
+						['before b', 1, false, [a, likeB, b, c], [d, e]],
+						['after b', 1, true, [a, b, likeB, c], [d, e]],
+						[
+							'before c',
+							2,
+							false,
+							[a, b, like('c'), c],
+							[d, like('e'), e]
+						],
+						[
+							'after d',
+							3,
+							true,
+							[a, like('a'), b, c],
+							[d, like('d'), e]
+						]
+					].forEach(([name, index, insertAfter, first, second]) => {
+						it(`should add the column, and take the look, ${name}`, async () => {
+							expect(
+								await add(
+									[
+										[a, b, c],
+										[d, e]
+									],
+									index,
+									insertAfter
+								)
+							).deep.equals(
+								[first, second].map(cells =>
+									sortAttributes(row(cells))
+								)
+							);
+						});
+					});
+				});
+
+				it('should add a cell before the selected column to a row that ends there', async () => {
+					expect(await add([[A, B], [C]], 1, false)).deep.equals(
+						[
+							[A, likeB, B],
+							[C, likeC]
+						].map(cells => sortAttributes(row(cells)))
+					);
+				});
+
+				it('should not make the cells beside row headers headers', async () => {
+					const header =
+						'<th scope="row" style="border:1px solid red">A</th>';
+
+					expect(await add([[header, D]], 0, true)).deep.equals([
+						sortAttributes(
+							row([
+								header,
+								'<td style="border:1px solid red"><br></td>',
+								D
+							])
+						)
+					]);
+				});
+			});
+
 			describe('Simple append column', () => {
 				it('should append column in the end', async () => {
 					const editor = getJodit({
@@ -270,6 +422,120 @@ describe('Tables Jodit Editor Tests', () => {
 							'</tbody>' +
 							'</table>'
 					);
+				});
+			});
+
+			describe('In a table whose columns all have widths', () => {
+				const cell = (width, attributes = '') =>
+					`<td ${attributes} style="${width ? `width:${width}` : ''}">x</td>`;
+
+				const widths = (rows, index, insertAfter = true) => {
+					const editor = getJodit();
+					editor.value = `<table><tbody>${rows
+						.map(cells => `<tr>${cells.join('')}</tr>`)
+						.join('')}</tbody></table>`;
+					const table = editor.editor.firstChild;
+
+					editor
+						.getInstance(Jodit.modules.Table)
+						.appendColumn(
+							table,
+							table.querySelectorAll('td')[index],
+							insertAfter
+						);
+
+					return Array.from(table.rows, row =>
+						Array.from(row.cells, td => td.style.width)
+					);
+				};
+
+				it('should give the new column an even share, and shrink the others in proportion', () => {
+					expect(widths([[cell('60%'), cell('40%')]], 0)).deep.equals(
+						[['40%', '33.3333%', '26.6667%']]
+					);
+					expect(
+						widths([[cell('60%'), cell('40%')]], 0, false)
+					).deep.equals([['33.3333%', '40%', '26.6667%']]);
+					expect(
+						widths([[cell('240px'), cell('120px')]], 1)
+					).deep.equals([['160px', '80px', '120px']]);
+				});
+
+				it('should do it when one cell of each column has the width', () => {
+					expect(
+						widths(
+							[
+								[cell('50%'), cell('')],
+								[cell(''), cell('50%')]
+							],
+							1
+						)
+					).deep.equals([
+						['33.3333%', '', '33.3333%'],
+						['', '33.3333%', '33.3333%']
+					]);
+				});
+
+				it('should read and replace width attributes', () => {
+					expect(
+						widths(
+							[
+								[
+									cell('', 'width="240"'),
+									cell('', 'width="120"')
+								]
+							],
+							1
+						)
+					).deep.equals([['160px', '80px', '120px']]);
+				});
+
+				it('should widen a merged cell the new column goes through', () => {
+					expect(
+						widths(
+							[
+								[cell('50%'), cell('50%')],
+								[cell('100%', 'colspan="2"')]
+							],
+							0
+						)
+					).deep.equals([
+						['33.3333%', '33.3333%', '33.3333%'],
+						['100%']
+					]);
+				});
+
+				it('should leave the widths alone when a column has none, or they mix units', () => {
+					expect(widths([[cell('50%'), cell('')]], 0)).deep.equals([
+						['50%', '', '']
+					]);
+					expect(
+						widths([[cell('50%'), cell('50px')]], 0)
+					).deep.equals([['50%', '', '50px']]);
+				});
+
+				it('should leave the widths alone when rows mix units', () => {
+					expect(
+						widths(
+							[
+								[cell('60%'), cell('40%')],
+								[cell('360px'), cell('240px')]
+							],
+							0
+						)
+					).deep.equals([
+						['60%', '', '40%'],
+						['360px', '', '240px']
+					]);
+					expect(
+						widths(
+							[
+								[cell('60%'), cell('40%')],
+								[cell('600px', 'colspan="2"')]
+							],
+							0
+						)
+					).deep.equals([['60%', '', '40%'], ['600px']]);
 				});
 			});
 
@@ -607,6 +873,53 @@ describe('Tables Jodit Editor Tests', () => {
 							expect(sortAttributes(editor.value)).equals(result);
 						});
 					});
+				});
+			});
+
+			describe('In a table with a header row', () => {
+				[
+					['after the last column', 1, true],
+					['before the first column', 0, false]
+				].forEach(([name, index, insertAfter]) => {
+					it(
+						'should add a header cell to the header row ' + name,
+						async () => {
+							const editor = getJodit({
+								cleanHTML: { fillEmptyParagraph: true }
+							});
+
+							editor.value =
+								'<table>' +
+								'<thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead>' +
+								'<tbody><tr><td>1</td><td>2</td></tr></tbody>' +
+								'</table>';
+
+							editor
+								.getInstance(Jodit.modules.Table)
+								.appendColumn(
+									editor.editor.firstChild,
+									editor.editor.querySelectorAll('td')[index],
+									insertAfter
+								);
+
+							await waitingForEvent(
+								editor,
+								'finishedCleanHTMLWorker'
+							);
+
+							expect(sortAttributes(editor.value)).equals(
+								insertAfter
+									? '<table>' +
+											'<thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col"><br></th></tr></thead>' +
+											'<tbody><tr><td>1</td><td>2</td><td><br></td></tr></tbody>' +
+											'</table>'
+									: '<table>' +
+											'<thead><tr><th scope="col"><br></th><th scope="col">A</th><th scope="col">B</th></tr></thead>' +
+											'<tbody><tr><td><br></td><td>1</td><td>2</td></tr></tbody>' +
+											'</table>'
+							);
+						}
+					);
 				});
 			});
 

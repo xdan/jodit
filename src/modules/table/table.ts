@@ -27,6 +27,9 @@ import { cssInline } from 'jodit/core/helpers/utils/css';
 
 const SECTIONS = new Set(['thead', 'tbody', 'tfoot'] as const);
 
+// What an added column's cells take from the selected column's
+const LOOK_ATTRIBUTES = ['class', 'style', 'align', 'valign', 'bgcolor'];
+
 const markedValue = new WeakMap<
 	HTMLElement,
 	IDictionary<string | number | null>
@@ -575,56 +578,93 @@ export class Table extends ViewComponent<IJodit> {
 	}
 
 	/**
-	 * Insert column before / after all the columns containing the selected cells
+	 * Insert column before / after all the columns containing the selected cells.
+	 * Its cells look like the selected column's, but for their width
 	 */
 	appendColumn(
 		table: HTMLTableElement,
 		selectedCell: HTMLTableCellElement,
 		insertAfter: boolean = true
 	): void {
+		const [share, unit] = Table.__makeRoomForColumn(table);
 		const box = Table.__formalMatrix(table);
 
-		if (!insertAfter && Dom.isCell(selectedCell.previousElementSibling)) {
-			return this.appendColumn(
-				table,
-				selectedCell.previousElementSibling as HTMLTableCellElement,
-				true
-			);
-		}
-
-		const [, formalCol] = Table.__formalCoordinate(
+		const [, column] = Table.__formalCoordinate(
 			table,
 			selectedCell,
 			insertAfter
 		);
 
-		const columnIndex = formalCol;
+		const newColumn = insertAfter ? column + 1 : column;
 
-		const newColumnIndex = insertAfter ? columnIndex + 1 : columnIndex;
+		toArray(table.rows).forEach((row, i) => {
+			const cells = box[i] ?? [];
+			const selected = cells[column];
 
-		for (let i = 0; i < box.length;) {
-			const cells = box[i];
+			// A row can end just before the selected column
+			const like = selected ?? cells[newColumn - 1];
 
-			if (
-				cells[columnIndex] !== cells[newColumnIndex] ||
-				columnIndex === newColumnIndex
-			) {
-				const cell = this.j.createInside.element('td');
-				Dom.append(cell, this.j.createInside.element('br'));
-				if (insertAfter) {
-					Dom.after(cells[columnIndex], cell);
-				} else {
-					Dom.before(cells[columnIndex], cell);
-				}
-
-				if (cells[columnIndex].rowSpan > 1) {
-					cell.rowSpan = cells[columnIndex].rowSpan;
-				}
-			} else {
-				cells[columnIndex].colSpan += 1;
+			// A cell that spans rows is handled in its first row
+			if (!like || (selected && selected.parentNode !== row)) {
+				return;
 			}
 
-			i += cells[columnIndex].rowSpan || 1;
+			if (cells[newColumn - 1] === cells[newColumn]) {
+				like.colSpan += 1;
+
+				const width = cssInline(like, 'width');
+
+				if (share && width) {
+					Table.__setWidth(like, parseFloat(width) + share, unit);
+				}
+
+				return;
+			}
+
+			// A header row's cell is a header cell, as `toggleHeaderRow` makes them
+			const header = Dom.isTag(row.parentElement, 'thead');
+
+			const cell = this.j.createInside.element(header ? 'th' : 'td');
+
+			if (header) {
+				attr(cell, 'scope', 'col');
+			}
+
+			Dom.append(cell, this.j.createInside.element('br'));
+
+			Table.__copyLook(like, cell);
+
+			if (share) {
+				Table.__setWidth(cell, share, unit);
+			}
+
+			if (!selected) {
+				Dom.append(row, cell);
+				return;
+			}
+
+			if (insertAfter) {
+				Dom.after(selected, cell);
+			} else {
+				Dom.before(selected, cell);
+			}
+
+			if (selected.rowSpan > 1) {
+				cell.rowSpan = selected.rowSpan;
+			}
+		});
+	}
+
+	private static __copyLook(
+		from: HTMLTableCellElement,
+		to: HTMLTableCellElement
+	): void {
+		LOOK_ATTRIBUTES.forEach(name => attr(to, name, attr(from, name)));
+
+		to.style.removeProperty('width');
+
+		if (!attr(to, 'style')) {
+			attr(to, 'style', null);
 		}
 	}
 
@@ -655,6 +695,62 @@ export class Table extends ViewComponent<IJodit> {
 				);
 			}
 		});
+	}
+
+	/**
+	 * Columns that all have a width, in the same unit, leave no room for one
+	 * more. Shrinks them in proportion, and returns an even share for the new
+	 * one, with its unit. Otherwise the share is 0
+	 */
+	private static __makeRoomForColumn(
+		table: HTMLTableElement
+	): [share: number, unit: string] {
+		const widthOf = (cell: HTMLTableCellElement): string =>
+			cssInline(cell, 'width') ||
+			(attr(cell, 'width') ?? '').replace(/^\d+$/, '$&px');
+
+		const widths: string[] = [];
+		const cells = toArray(table.rows)
+			.flatMap(row => toArray(row.cells))
+			.filter(widthOf);
+
+		Table.__formalMatrix(table, (cell, row, column, colSpan) => {
+			widths[column] ||= colSpan > 1 ? '' : widthOf(cell);
+		});
+
+		const [, unit] = /\d(%|px)$/.exec(widths[0]) ?? [];
+		const total = widths.reduce((sum, width) => sum + parseFloat(width), 0);
+
+		if (
+			!unit ||
+			!total ||
+			!widths
+				.concat(cells.map(widthOf))
+				.every(width => width.endsWith(unit))
+		) {
+			return [0, ''];
+		}
+
+		const share = total / (widths.length + 1);
+
+		cells.forEach(cell => {
+			Table.__setWidth(
+				cell,
+				parseFloat(widthOf(cell)) * (1 - share / total),
+				unit
+			);
+		});
+
+		return [share, unit];
+	}
+
+	private static __setWidth(
+		cell: HTMLTableCellElement,
+		width: number,
+		unit: string
+	): void {
+		css(cell, 'width', Number(width.toFixed(4)) + unit);
+		attr(cell, 'width', null);
 	}
 
 	/**
