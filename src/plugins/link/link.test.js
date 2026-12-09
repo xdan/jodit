@@ -783,6 +783,19 @@ describe('Link plugin', () => {
 				expect(list().firstElementChild.hidden).is.true;
 			});
 
+			it('should match visible text in HTML mode and ignore attribute values', () => {
+				const { popup } = suggest('<p>See |</p>', LINKS, {
+					contentMode: 'html'
+				});
+				const content = popup.querySelector('[ref=content_input]');
+
+				content.value = '<strong title="enrolment">term dates</strong>';
+				simulateEvent('input', content);
+				openList(popup);
+
+				expect(texts('text', suggestions())).deep.equals(['Term dates']);
+			});
+
 			it('should follow the text as it is typed', () => {
 				const { popup } = suggest('<p>See |</p>' + ANCHORS);
 				const content = popup.querySelector('[ref=content_input]');
