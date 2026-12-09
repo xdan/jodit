@@ -793,7 +793,9 @@ describe('Link plugin', () => {
 				simulateEvent('input', content);
 				openList(popup);
 
-				expect(texts('text', suggestions())).deep.equals(['Term dates']);
+				expect(texts('text', suggestions())).deep.equals([
+					'Term dates'
+				]);
 			});
 
 			it('should follow the text as it is typed', () => {
