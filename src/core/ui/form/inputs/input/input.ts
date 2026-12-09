@@ -16,6 +16,7 @@ import type {
 } from 'jodit/types';
 import { autobind, component, debounce, watch } from 'jodit/core/decorators';
 import { Dom } from 'jodit/core/dom/dom';
+import { uniqueUid } from 'jodit/core/global';
 import { toArray } from 'jodit/core/helpers/array/to-array';
 import { attr } from 'jodit/core/helpers/utils';
 import { UIElement } from 'jodit/core/ui/element';
@@ -34,7 +35,9 @@ export class UIInput extends UIElement implements IUIInput {
 	/** @override */
 	declare nativeInput: IUIInput['nativeInput'];
 
-	private label = this.j.c.span(this.getFullElName('label'));
+	private label = this.j.c.span(this.getFullElName('label'), {
+		id: `${this.getFullElName('label')}-${uniqueUid()}`
+	});
 	private icon = this.j.c.span(this.getFullElName('icon'));
 	private clearButton = this.j.c.span(
 		this.getFullElName('clear'),
@@ -117,16 +120,36 @@ export class UIInput extends UIElement implements IUIInput {
 			Dom.safeRemove(this.icon);
 		}
 
+		const hadLabel = Boolean(this.label.parentNode);
+
 		if (label) {
 			Dom.before(this.wrapper, this.label);
 			this.label.innerText = this.j.i18n(label);
-			// The label is a span, so it names the input only this way
-			attr(input, 'aria-label', this.j.i18n(label));
 		} else {
 			Dom.safeRemove(this.label);
 		}
 
+		if (hadLabel !== Boolean(label)) {
+			this.__toggleLabelId(!hadLabel);
+		}
+
 		this.updateValidators();
+	}
+
+	/**
+	 * The label is a span, so it names the input only by its id. An
+	 * `aria-label` would be shown as a tooltip too. Other ids are kept
+	 */
+	private __toggleLabelId(add: boolean): void {
+		const ids = (attr(this.nativeInput, 'aria-labelledby') ?? '')
+			.split(/\s+/)
+			.filter(id => id && id !== this.label.id);
+
+		if (add) {
+			ids.push(this.label.id);
+		}
+
+		attr(this.nativeInput, 'aria-labelledby', ids.join(' ') || null);
 	}
 
 	protected updateValidators(): void {

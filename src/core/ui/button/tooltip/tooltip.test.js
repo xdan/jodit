@@ -451,6 +451,19 @@
 					dialog.close();
 				});
 
+				it("Should not repeat a field's label as a tooltip", () => {
+					const input = new Jodit.modules.UIInput(editor, {
+						label: 'URL'
+					});
+					editor.workplace.appendChild(input.container);
+
+					simulateEvent('mouseenter', input.nativeInput);
+					timers.delay(500);
+
+					expect(visibleTooltip()).is.null;
+					input.destruct();
+				});
+
 				it("Should keep a file input's tooltip on its button", () => {
 					const fileInput = new Jodit.modules.UIFileInput(editor, {
 						tooltip: 'Upload'

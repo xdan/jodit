@@ -65,7 +65,9 @@ if (
 
 const FirefoxHeadless = {
 	base: 'Firefox',
-	flags: ['-width', '1440', '-height', '900', '-headless']
+	flags: ['-width', '1440', '-height', '900', '-headless'],
+	// The first-run Terms of Use dialog keeps the focus from the tests
+	prefs: { 'termsofuse.bypassNotification': true }
 };
 
 const chrome_debug = {

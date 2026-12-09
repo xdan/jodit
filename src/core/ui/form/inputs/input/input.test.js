@@ -54,4 +54,51 @@ describe('Input test', () => {
 			expect(refsElements.url).eq(jodit.od.activeElement);
 		});
 	});
+
+	describe('With an external label', () => {
+		const labelledBy = input =>
+			input.nativeInput.getAttribute('aria-labelledby');
+
+		it('should keep its id when the placeholder changes', () => {
+			const input = new UIInput(jodit);
+			input.nativeInput.setAttribute('aria-labelledby', 'external');
+
+			input.state.placeholder = 'Text';
+
+			expect(input.nativeInput.placeholder).equals('Text');
+			expect(labelledBy(input)).equals('external');
+			input.destruct();
+		});
+
+		it("should keep its id when the input's own label comes and goes", async () => {
+			const input = new UIInput(jodit);
+			input.nativeInput.setAttribute('aria-labelledby', 'external');
+
+			input.state.label = 'URL';
+			await delay(0);
+			const label = input.container.querySelector(
+				'.jodit-ui-input__label'
+			);
+			expect(labelledBy(input)).equals('external ' + label.id);
+
+			input.state.label = 'Link';
+			await delay(0);
+			expect(label.textContent).equals('Link');
+			expect(labelledBy(input)).equals('external ' + label.id);
+
+			input.state.label = '';
+			await delay(0);
+			expect(labelledBy(input)).equals('external');
+			input.destruct();
+		});
+
+		it("should not add back the input's own id when it was replaced", () => {
+			input.nativeInput.setAttribute('aria-labelledby', 'external');
+
+			input.state.placeholder = 'Text';
+
+			expect(input.nativeInput.placeholder).equals('Text');
+			expect(labelledBy(input)).equals('external');
+		});
+	});
 });

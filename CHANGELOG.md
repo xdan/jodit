@@ -9,6 +9,24 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.22.0
+
+#### :rocket: New Feature
+
+- Add `link.list` to offer a searchable list of links in the URL field. [Configuration](src/plugins/link/README.md#list) ([#1855](https://github.com/xdan/jodit/pull/1855)).
+- Add `table.leaveStylesToPage` to let the host page style editor tables. [Table plugin](src/plugins/table/README.md) ([#1856](https://github.com/xdan/jodit/pull/1856)).
+
+#### :bug: Bug Fix
+
+- When inserting a table column, preserve header cells and copy the selected column’s appearance across row spans. In tables with consistent explicit widths, make room for the new column proportionally ([#1854](https://github.com/xdan/jodit/pull/1854), [#1875](https://github.com/xdan/jodit/pull/1875), [#1877](https://github.com/xdan/jodit/pull/1877)).
+- Avoid repeating an input’s label as a tooltip and preserve external accessible labels when updating the input ([#1872](https://github.com/xdan/jodit/pull/1872)).
+
+#### :house: Internal
+
+- Keep the first-run dialog from taking focus in headless Firefox tests ([#1880](https://github.com/xdan/jodit/pull/1880)).
+
+Thanks @brendon for these contributions.
+
 ## 4.21.2
 
 #### :rocket: New Feature
