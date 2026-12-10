@@ -234,7 +234,7 @@ export const transactions: IStyleTransactions = {
 			}
 
 			// Apply same color for anchor https://github.com/xdan/jodit/issues/936
-			if (!Dom.isTag(element, style.element)) {
+			if (!Dom.isTag(element, style.elementTags)) {
 				return { ...value, next: states.END };
 			}
 
@@ -252,7 +252,7 @@ export const transactions: IStyleTransactions = {
 				mode !== WRAP &&
 				newMode === UNSET &&
 				!element.attributes.length &&
-				Dom.isTag(element, style.element)
+				Dom.isTag(element, style.elementTags)
 			) {
 				return { ...value, next: states.UNWRAP };
 			}
@@ -267,7 +267,7 @@ export const transactions: IStyleTransactions = {
 
 			if (
 				element.attributes.length &&
-				Dom.isTag(element, style.element)
+				Dom.isTag(element, style.elementTags)
 			) {
 				return { ...value, next: states.REPLACE_DEFAULT };
 			}

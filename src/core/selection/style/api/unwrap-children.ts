@@ -36,7 +36,7 @@ export function unwrapChildren(
 		if (!attr(elm, 'style')) {
 			attr(elm, 'style', null);
 		}
-		if (!elm.attributes.length && Dom.isTag(elm, style.element)) {
+		if (!elm.attributes.length && Dom.isTag(elm, style.elementTags)) {
 			needUnwrap.push(elm);
 		}
 	};
