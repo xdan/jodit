@@ -86,6 +86,7 @@ module.exports = {
 	Image: '画像',
 	file: 'ファイル',
 	'Image properties': '画像のプロパティー',
+	'Edit image': '画像を編集',
 	Cancel: 'キャンセル',
 	Ok: '確定',
 	'Your code is similar to HTML. Keep as HTML?': 'HTMLコードを保持しますか？',

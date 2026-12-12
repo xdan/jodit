@@ -88,6 +88,7 @@ module.exports = {
 	Image: 'Зураг',
 	file: 'Файл',
 	'Image properties': 'Зургийн үзүүлэлт',
+	'Edit image': 'Зураг засах',
 	Cancel: 'Цуцлах',
 	Ok: 'Ok',
 	'Your code is similar to HTML. Keep as HTML?':
