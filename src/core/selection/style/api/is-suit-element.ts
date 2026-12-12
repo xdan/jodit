@@ -31,13 +31,13 @@ export function isSuitElement(
 		return false;
 	}
 
-	const { element, elementIsDefault, options } = commitStyle;
+	const { elementIsDefault, options } = commitStyle;
 
 	if (Dom.isList(elm) && commitStyle.elementIsList) {
 		return true;
 	}
 
-	const elmIsSame = Dom.isTag(elm, element);
+	const elmIsSame = Dom.isTag(elm, commitStyle.elementTags);
 
 	if (elmIsSame && !(elementIsDefault && strict)) {
 		return true;

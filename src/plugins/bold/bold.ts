@@ -64,7 +64,9 @@ export function bold(editor: IJodit): void {
 			element,
 			// As in the browsers and Word, each takes the other's place
 			exclude:
-				element === 'sub' ? ['sup'] : element === 'sup' ? ['sub'] : []
+				element === 'sub' ? ['sup'] : element === 'sup' ? ['sub'] : [],
+			// B and I are bold and italic too, when cleanHTML.replaceOldTags keeps them
+			sameAs: control.tags ? control.tags.slice(1) : []
 		});
 
 		editor.synchronizeValues();
