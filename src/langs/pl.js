@@ -248,5 +248,15 @@ module.exports = {
 	'Start at...': 'Zacznij od...',
 	'Start numbering at': 'Rozpocznij numerowanie od',
 	'Number for the first item': 'Numer pierwszego elementu',
-	Close: 'Zamknij'
+	Close: 'Zamknij',
+	'Table properties': 'Właściwości tabeli',
+	Color: 'Kolor',
+	'No border': 'Bez obramowania',
+	Solid: 'Ciągłe',
+	Dashed: 'Kreskowane',
+	Dotted: 'Kropkowane',
+	Display: 'Wyświetlanie',
+	Inline: 'W tekście',
+	Block: 'Blok',
+	'Invalid value': 'Nieprawidłowa wartość'
 };

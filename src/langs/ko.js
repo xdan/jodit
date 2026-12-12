@@ -246,5 +246,15 @@ module.exports = {
 	'Start at...': '시작 번호...',
 	'Start numbering at': '번호 매기기 시작 값',
 	'Number for the first item': '첫 번째 항목의 번호',
-	Close: '닫기'
+	Close: '닫기',
+	'Table properties': '표 속성',
+	Color: '색상',
+	'No border': '테두리 없음',
+	Solid: '실선',
+	Dashed: '파선',
+	Dotted: '점선',
+	Display: '표시',
+	Inline: '인라인',
+	Block: '블록',
+	'Invalid value': '잘못된 값'
 };

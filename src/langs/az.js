@@ -259,5 +259,15 @@ module.exports = {
 	'Start at...': 'Başlanğıc nömrəsi...',
 	'Start numbering at': 'Nömrələmənin başlanğıcı',
 	'Number for the first item': 'Birinci bəndin nömrəsi',
-	Close: 'Bağla'
+	Close: 'Bağla',
+	'Table properties': 'Cədvəlin xüsusiyyətləri',
+	Color: 'Rəng',
+	'No border': 'Çərçivəsiz',
+	Solid: 'Bütöv',
+	Dashed: 'Qırıq xətli',
+	Dotted: 'Nöqtəli',
+	Display: 'Görünüş',
+	Inline: 'Mətnlə',
+	Block: 'Blok',
+	'Invalid value': 'Yanlış dəyər'
 };

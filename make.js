@@ -6,6 +6,7 @@
 module.exports = {
 	paths: [
 		'./src/plugins/speech-recognize/',
+		'./src/plugins/table-properties/',
 		// './src/plugins/ai-assistent/',
 		'./src/plugins/debug/'
 	]

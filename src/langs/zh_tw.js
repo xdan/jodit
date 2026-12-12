@@ -245,5 +245,15 @@ module.exports = {
 	'Start at...': '起始於...',
 	'Start numbering at': '編號起始值',
 	'Number for the first item': '第一項的編號',
-	Close: '關閉'
+	Close: '關閉',
+	'Table properties': '表格屬性',
+	Color: '顏色',
+	'No border': '無框線',
+	Solid: '實線',
+	Dashed: '虛線',
+	Dotted: '點線',
+	Display: '顯示方式',
+	Inline: '行內',
+	Block: '區塊',
+	'Invalid value': '無效的值'
 };
