@@ -136,6 +136,36 @@ describe('Focus test', () => {
 				expect(editor.s.sel.toString()).eq('irs');
 			});
 
+			for (const inside of [true, false]) {
+				it(`Should respect focus ${inside ? 'inside' : 'outside'} an editor in a shadow root`, () => {
+					const root = appendTestDiv().attachShadow({ mode: 'open' });
+					const area = document.createElement('textarea');
+					const input = document.createElement('input');
+					root.append(area, input);
+					area.value = '<p>first</p><p>second</p>';
+
+					const editor = getJodit(
+						{
+							autofocus: true,
+							defaultTimeout: 100,
+							shadowRoot: root
+						},
+						area
+					);
+					(inside ? editor.editor : input).focus();
+					timers.delay(300);
+
+					if (inside) {
+						expect(editor.s.range.startContainer).eq(
+							editor.editor.lastChild.firstChild
+						);
+						expect(editor.s.range.startOffset).eq(6);
+					} else {
+						expect(root.activeElement).eq(input);
+					}
+				});
+			}
+
 			// https://github.com/xdan/jodit/issues/1896
 			it('Should leave the focus in a field outside the editor that takes it during the delay', () => {
 				const input = document.createElement('input');

@@ -14,6 +14,14 @@
 #### :bug: Bug Fix
 
 - In Safari, replacing editor content in a shadow root now falls back to the native selection when the browser returns stale range boundaries. Reported by a Jodit OEM customer.
+- Autofocus now preserves focus in external fields, including fields in the same shadow root ([#1897](https://github.com/xdan/jodit/pull/1897)).
+- When `enter: 'br'`, group orphaned list items in a list while preserving surrounding text and line breaks ([#1890](https://github.com/xdan/jodit/pull/1890)).
+
+#### :house: Internal
+
+- Update the LESS parser used by the development tools ([#1867](https://github.com/xdan/jodit/pull/1867)) and refresh development dependencies and CI tooling ([#1893](https://github.com/xdan/jodit/pull/1893), [#1894](https://github.com/xdan/jodit/pull/1894)).
+
+Thanks @brendon and @aksbhaskar for the editor fixes.
 
 ## 4.22.0
 

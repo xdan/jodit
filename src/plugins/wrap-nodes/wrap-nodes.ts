@@ -36,9 +36,7 @@ class wrapNodes extends Plugin {
 			);
 		}
 
-		// A list item outside a list is invalid markup in BR mode too,
-		// so the value is still processed there; only the wrapping of
-		// loose nodes into blocks is skipped
+		// Orphaned list items also need a list container in BR mode.
 		jodit.e.on(
 			'afterInit.wtn postProcessSetEditorValue.wtn afterCommitStyle.wtn backSpaceAfterDelete.wtn',
 			this.postProcessSetEditorValue

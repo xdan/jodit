@@ -73,14 +73,14 @@ export function focus(editor: IJodit): void {
 	}
 
 	const focus = (): void => {
-		const active = editor.od.activeElement;
+		const active =
+			editor.o.shadowRoot?.activeElement ?? editor.od.activeElement;
 
-		// The user may already be typing in a field outside the editor, so
-		// autofocus leaves the focus there, as the source mode does (#1356)
+		// Keep focus in an external field the user is already editing.
 		if (
 			active &&
 			active !== editor.od.body &&
-			!editor.container.contains(active)
+			!Dom.isOrContains(editor.container, active)
 		) {
 			return;
 		}
