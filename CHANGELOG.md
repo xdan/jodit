@@ -9,6 +9,12 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.22.1
+
+#### :bug: Bug Fix
+
+- In Safari, replacing editor content in a shadow root now falls back to the native selection when the browser returns stale range boundaries. Reported by a Jodit OEM customer.
+
 ## 4.22.0
 
 #### :rocket: New Feature

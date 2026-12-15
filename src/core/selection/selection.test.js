@@ -1619,6 +1619,67 @@ describe('Selection in a Shadow DOM without ShadowRoot.getSelection', function (
 		expect(editor.s.sel.getRangeAt(0).startContainer).equals(text);
 	});
 
+	for (const [startOffset, endOffset] of [
+		[3, 3],
+		[1, 3]
+	]) {
+		it(`Should fall back when shortening text invalidates offsets ${startOffset}–${endOffset}`, function () {
+			const snapshot = new StaticRange({
+				startContainer: text,
+				startOffset,
+				endContainer: text,
+				endOffset
+			});
+
+			text.deleteData(1, 3);
+			pretendSafari(() => [snapshot]);
+
+			expect(editor.s.sel).equals(window.getSelection());
+		});
+	}
+
+	it('Should ignore stale child offsets and read the next valid selection', function () {
+		editor.value = '<p>a</p><p>b</p>';
+		const snapshot = new StaticRange({
+			startContainer: editor.editor,
+			startOffset: 2,
+			endContainer: editor.editor,
+			endOffset: 2
+		});
+
+		editor.value = '<p>c</p>';
+		let ranges = [snapshot];
+		pretendSafari(() => ranges);
+
+		expect(editor.s.sel).equals(window.getSelection());
+
+		const current = editor.editor.firstChild.firstChild;
+		ranges = [
+			new StaticRange({
+				startContainer: current,
+				startOffset: 1,
+				endContainer: current,
+				endOffset: 1
+			})
+		];
+		expect(editor.s.sel.anchorNode).equals(current);
+		expect(editor.s.sel.anchorOffset).equals(1);
+	});
+
+	it('Should fall back when replacing content detaches the end of a range', function () {
+		const snapshot = new StaticRange({
+			startContainer: editor.editor,
+			startOffset: 0,
+			endContainer: text,
+			endOffset: 2
+		});
+
+		editor.value = '<p>new content</p>';
+		pretendSafari(() => [snapshot]);
+
+		expect(editor.s.sel).equals(window.getSelection());
+	});
+
 	it('Should report the caret node inside the editor, not the host', function () {
 		// The editor asks the selection where the caret is before it decides
 		// whether it still has focus; answering with the host made it reset the
