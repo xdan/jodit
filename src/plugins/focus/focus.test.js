@@ -18,6 +18,21 @@ describe('Focus test', () => {
 			);
 		});
 
+		// https://github.com/xdan/jodit/issues/1896
+		it('Should leave the focus in a field outside the editor that has it', () => {
+			const input = document.createElement('input');
+			document.body.appendChild(input);
+
+			try {
+				input.focus();
+				getJodit({ autofocus: true });
+
+				expect(document.activeElement).eq(input);
+			} finally {
+				input.remove();
+			}
+		});
+
 		describe('Cursor position', () => {
 			describe('By default', () => {
 				it('Should set cursor after content', () => {
@@ -119,6 +134,22 @@ describe('Focus test', () => {
 				timers.delay(300);
 
 				expect(editor.s.sel.toString()).eq('irs');
+			});
+
+			// https://github.com/xdan/jodit/issues/1896
+			it('Should leave the focus in a field outside the editor that takes it during the delay', () => {
+				const input = document.createElement('input');
+				document.body.appendChild(input);
+
+				try {
+					getDelayedJodit('<p>first</p><p>second</p>');
+					input.focus();
+					timers.delay(300);
+
+					expect(document.activeElement).eq(input);
+				} finally {
+					input.remove();
+				}
 			});
 		});
 

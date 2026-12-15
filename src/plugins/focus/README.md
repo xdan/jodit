@@ -41,7 +41,7 @@ const editor = Jodit.make('#editor', {
 ```
 
 **Behavior:**
-- When `true`: Editor focuses automatically after page load
+- When `true`: Editor focuses automatically after page load, unless an element outside the editor, such as a field the user is typing in, has the focus by then
 - When `false`: User must click to focus editor
 
 ### `cursorAfterAutofocus`
