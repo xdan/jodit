@@ -96,7 +96,7 @@ Special handling for `<li>` elements outside `<ul>`/`<ol>`:
 
 ## Edge Cases
 
-1. **Enter Mode BR**: Plugin disabled when `enter: 'br'` (no block wrapping)
+1. **Enter Mode BR**: No block wrapping when `enter: 'br'`; orphaned list items are still wrapped in `<ul>`
 2. **Excluded Tags**: Elements in `exclude` set not wrapped
 3. **Temporary Elements**: Jodit temporary markers not wrapped
 4. **Block Elements**: Existing block elements unchanged
