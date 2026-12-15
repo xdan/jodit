@@ -53,6 +53,32 @@ describe('WrapNodes plugin test', function () {
 					'<ul><li>test</li><li>test</li></ul><p>test</p><p>test</p><ul><li>test</li><li>test</li></ul> <p>s</p><ul><li>test</li></ul>'
 				);
 			});
+
+			describe('In BR mode', function () {
+				it('Should wrap alone LI elements without adding paragraphs', function () {
+					const editor = getJodit({ enter: 'br' });
+					editor.value = 'Text<li>one</li><li>two</li>';
+					expect(editor.value).equals(
+						'Text<ul><li>one</li><li>two</li></ul>'
+					);
+				});
+
+				it('Should wrap LI elements inserted as HTML', function () {
+					const editor = getJodit({ enter: 'br' });
+					editor.value = 'Text';
+					editor.s.setCursorIn(editor.editor, false);
+					editor.s.insertHTML('<li>one</li><li>two</li>');
+					expect(editor.value).equals(
+						'Text<ul><li>one</li><li>two</li></ul>'
+					);
+				});
+
+				it('Should leave loose text and BR unwrapped', function () {
+					const editor = getJodit({ enter: 'br' });
+					editor.value = 'Line one<br>Line two';
+					expect(editor.value).equals('Line one<br>Line two');
+				});
+			});
 		});
 
 		describe('For STYLE/SCRIPT elements', function () {

@@ -73,6 +73,18 @@ export function focus(editor: IJodit): void {
 	}
 
 	const focus = (): void => {
+		const active =
+			editor.o.shadowRoot?.activeElement ?? editor.od.activeElement;
+
+		// Keep focus in an external field the user is already editing.
+		if (
+			active &&
+			active !== editor.od.body &&
+			!Dom.isOrContains(editor.container, active)
+		) {
+			return;
+		}
+
 		editor.s.focus();
 
 		let textNode: Nullable<Node> = null;

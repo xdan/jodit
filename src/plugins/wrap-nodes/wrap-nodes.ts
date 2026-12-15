@@ -26,22 +26,25 @@ import './config';
 class wrapNodes extends Plugin {
 	/** @override **/
 	protected afterInit(jodit: IJodit): void {
-		if (jodit.o.enter.toLowerCase() === 'br') {
-			return;
-		}
-
-		jodit.e
-			.on(
+		if (!this.isBRMode) {
+			jodit.e.on(
 				'drop.wtn focus.wtn keydown.wtn mousedown.wtn afterInit.wtn backSpaceAfterDelete.wtn',
 				this.preprocessInput,
 				{
 					top: true
 				}
-			)
-			.on(
-				'afterInit.wtn postProcessSetEditorValue.wtn afterCommitStyle.wtn backSpaceAfterDelete.wtn',
-				this.postProcessSetEditorValue
 			);
+		}
+
+		// Orphaned list items also need a list container in BR mode.
+		jodit.e.on(
+			'afterInit.wtn postProcessSetEditorValue.wtn afterCommitStyle.wtn backSpaceAfterDelete.wtn',
+			this.postProcessSetEditorValue
+		);
+	}
+
+	private get isBRMode(): boolean {
+		return this.j.o.enter.toLowerCase() === 'br';
 	}
 
 	/** @override **/
@@ -66,7 +69,7 @@ class wrapNodes extends Plugin {
 		while (child) {
 			child = checkAloneListLeaf(child, jodit);
 
-			if (this.isSuitableStart(child)) {
+			if (!this.isBRMode && this.isSuitableStart(child)) {
 				if (!isChanged) {
 					jodit.s.save();
 				}

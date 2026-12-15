@@ -23,8 +23,15 @@ type GetComposedRanges = (
 	...rest: ShadowRoot[]
 ) => StaticRange[];
 
-function isInside(node: Node, shadowRoot: ShadowRoot): boolean {
-	return node === shadowRoot || shadowRoot.contains(node);
+function isUsableBoundary(
+	node: Node,
+	offset: number,
+	shadowRoot: ShadowRoot
+): boolean {
+	return (
+		shadowRoot.contains(node) &&
+		offset <= (node.nodeValue?.length ?? node.childNodes.length)
+	);
 }
 
 function usable(
@@ -34,7 +41,19 @@ function usable(
 	return (
 		Array.isArray(ranges) &&
 		ranges.length > 0 &&
-		ranges.every(range => isInside(range.startContainer, shadowRoot))
+		ranges.every(
+			range =>
+				isUsableBoundary(
+					range.startContainer,
+					range.startOffset,
+					shadowRoot
+				) &&
+				isUsableBoundary(
+					range.endContainer,
+					range.endOffset,
+					shadowRoot
+				)
+		)
 	);
 }
 
