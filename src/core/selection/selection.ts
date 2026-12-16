@@ -1026,7 +1026,7 @@ export class Selection implements ISelect {
 				});
 			}
 
-			image.removeEventListener('load', onload);
+			this.j.e.off(image, 'load', onload);
 		};
 
 		this.j.e.on(image, 'load', onload);

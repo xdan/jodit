@@ -1356,6 +1356,54 @@ describe('Selection Module Tests', function () {
 			);
 		});
 
+		// https://github.com/xdan/jodit/issues/1886
+		it('Should keep the size set after insertion when the image is loaded again', async function () {
+			const src =
+				'data:image/svg+xml;utf8,' +
+				encodeURIComponent(
+					'<svg xmlns="http://www.w3.org/2000/svg" width="5" height="5"><rect width="5" height="5"/></svg>'
+				);
+
+			function waitForLoad(image) {
+				return new Promise((resolve, reject) => {
+					image.addEventListener('load', resolve, { once: true });
+					image.addEventListener(
+						'error',
+						() => reject(new Error('Image failed to load')),
+						{ once: true }
+					);
+				});
+			}
+
+			const editor = getJodit({
+				resizer: {
+					forImageChangeAttributes: true
+				}
+			});
+			editor.value = '<p>|</p>';
+			setCursorToChar(editor);
+
+			editor.s.insertImage(src);
+
+			const img = editor.editor.querySelector('img');
+
+			if (!img.complete) {
+				await waitForLoad(img);
+			}
+
+			const style = 'height:10px;width:10px';
+			img.setAttribute('style', style);
+
+			// Subscribe before changing src, so as not to miss the event
+			const loadedAgain = waitForLoad(img);
+			img.setAttribute('src', src);
+			await loadedAgain;
+
+			expect(sortAttributes(editor.value)).equals(
+				`<p><img src="${src}" style="${style}"></p>`
+			);
+		});
+
 		// https://github.com/xdan/jodit/issues/1518
 		describe('imageDefaultAlign', () => {
 			it('Should align a new image', () => {
