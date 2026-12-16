@@ -176,6 +176,152 @@ describe('Test editor indent plugin', () => {
 				'<p style="margin-left: 20px;">First line</p><br>Second line'
 			);
 		});
+
+		it('should keep all previous lines in place when the cursor is in the last one', () => {
+			const editor = getJodit({ enter: 'br' });
+			editor.value = 'First<br>Second<br>Thi|rd';
+			setCursorToChar(editor);
+
+			editor.execCommand('indent');
+			editor.execCommand('indent');
+
+			expect(editor.value).equals(
+				'First<br>Second<br><p style="margin-left: 20px;">Third</p>'
+			);
+		});
+
+		describe('Line breaks inside inline elements', () => {
+			[
+				[
+					'should indent only the current line',
+					'<strong>First<br>Sec|ond</strong>',
+					'<strong>First</strong><br><p style="margin-left: 20px;"><strong>Second</strong></p>'
+				],
+				[
+					'should keep the lines before and after the current one in place',
+					'<strong>First<br>Sec|ond<br>Third</strong>',
+					'<strong>First</strong><br><p style="margin-left: 20px;"><strong>Second</strong></p><br><strong>Third</strong>'
+				],
+				[
+					'should keep the next line in place when the cursor is in the first one',
+					'<strong>Fi|rst<br>Second</strong>',
+					'<p style="margin-left: 20px;"><strong>First</strong></p><br><strong>Second</strong>'
+				],
+				[
+					'should split all nested inline elements',
+					'<strong><em>First<br>Sec|ond</em></strong>',
+					'<strong><em>First</em></strong><br><p style="margin-left: 20px;"><strong><em>Second</em></strong></p>'
+				],
+				[
+					'should keep the attributes of the split element',
+					'<span style="color: red;">First<br>Sec|ond</span>',
+					'<span style="color: red;">First</span><br><p style="margin-left: 20px;"><span style="color: red;">Second</span></p>'
+				],
+				[
+					'should not split an inline element when the line break is outside it',
+					'First<br><strong>Sec|ond</strong>',
+					'First<br><p style="margin-left: 20px;"><strong>Second</strong></p>'
+				],
+				[
+					'should not wrap the previous line when its inline element ends with a line break',
+					'<strong>First<br></strong>Sec|ond',
+					'<strong>First<br></strong><p style="margin-left: 20px;">Second</p>'
+				],
+				[
+					'should keep the line breaks between all next lines',
+					'<strong>Fi|rst<br>Second<br>Third</strong>',
+					'<p style="margin-left: 20px;"><strong>First</strong></p><br><strong>Second<br>Third</strong>'
+				],
+				[
+					'should keep the line breaks between all previous lines',
+					'<strong>First<br>Second<br>Thi|rd</strong>',
+					'<strong>First<br>Second</strong><br><p style="margin-left: 20px;"><strong>Third</strong></p>'
+				],
+				[
+					'should keep nested inline elements in the next line',
+					'<strong><em>First<br>Sec|ond<br>Third</em></strong>',
+					'<strong><em>First</em></strong><br><p style="margin-left: 20px;"><strong><em>Second</em></strong></p><br><strong><em>Third</em></strong>'
+				],
+				[
+					'should find the line break outside the nested inline element',
+					'<strong>First<br><em>Sec|ond</em></strong>',
+					'<strong>First</strong><br><p style="margin-left: 20px;"><strong><em>Second</em></strong></p>'
+				],
+				[
+					'should indent the whole line when the cursor is in a nested inline element',
+					'<strong>First<br>one <em>Sec|ond</em> two</strong>',
+					'<strong>First</strong><br><p style="margin-left: 20px;"><strong>one <em>Second</em> two</strong></p>'
+				],
+				[
+					'should indent the text around the inline element with the cursor',
+					'First<br>one <strong>Sec|ond</strong> two<br>Third',
+					'First<br><p style="margin-left: 20px;">one <strong>Second</strong> two</p><br>Third'
+				],
+				[
+					'should indent the whole line when it contains other inline elements',
+					'<strong>First<br></strong>one <em>two</em> thr|ee',
+					'<strong>First<br></strong><p style="margin-left: 20px;">one <em>two</em> three</p>'
+				],
+				[
+					'should keep an image next to the line break',
+					'<strong><img src="tests/artio.jpg"><br>Sec|ond</strong>',
+					'<strong><img src="tests/artio.jpg"></strong><br><p style="margin-left: 20px;"><strong>Second</strong></p>'
+				],
+				[
+					'should not leave empty inline elements after the split',
+					'<strong><em>First<br></em>Sec|ond</strong>',
+					'<strong><em>First</em></strong><br><p style="margin-left: 20px;"><strong>Second</strong></p>'
+				],
+				[
+					'should indent the whole line when it starts in the previous inline element',
+					'<strong>First<br>one</strong> tw|o',
+					'<strong>First</strong><br><p style="margin-left: 20px;"><strong>one</strong> two</p>'
+				]
+			].forEach(([name, value, result]) => {
+				it(name, () => {
+					const editor = getJodit({ enter: 'br' });
+					editor.value = value;
+					setCursorToChar(editor);
+
+					editor.execCommand('indent');
+					editor.execCommand('indent');
+
+					expect(editor.value).equals(result);
+				});
+			});
+
+			it('should keep the cursor in its place', () => {
+				const editor = getJodit({ enter: 'br' });
+				editor.value = '<strong>First<br>Sec|ond</strong>';
+				setCursorToChar(editor);
+
+				editor.execCommand('indent');
+				editor.s.insertHTML('X');
+
+				expect(editor.value).equals(
+					'<strong>First</strong><br><p style="margin-left: 10px;"><strong>SecXond</strong></p>'
+				);
+			});
+
+			it('should indent only the current line when the cursor is right before its text node', () => {
+				const editor = getJodit({ enter: 'br' });
+				editor.value = '<strong>First<br>Second</strong>';
+
+				// The cursor is inside STRONG, between BR and the text
+				const range = editor.s.createRange();
+				range.setStart(editor.editor.firstChild, 2);
+				range.collapse(true);
+				editor.s.selectRange(range);
+
+				editor.execCommand('indent');
+				editor.execCommand('indent');
+				editor.s.insertHTML('X');
+
+				expect(editor.value).equals(
+					'<strong>First</strong><br><p style="margin-left: 20px;"><strong>XSecond</strong></p>'
+				);
+			});
+		});
 	});
 
 	it('should indent multi-line selection of various child elements only on 1st 2 lines', () => {
