@@ -9,6 +9,12 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.22.2
+
+#### :bug: Bug Fix
+
+- Applying image properties now preserves custom dimensions when the image loads again ([#1886](https://github.com/xdan/jodit/issues/1886), [#1900](https://github.com/xdan/jodit/pull/1900)).
+
 ## 4.22.1
 
 #### :bug: Bug Fix
