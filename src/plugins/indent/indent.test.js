@@ -138,6 +138,46 @@ describe('Test editor indent plugin', () => {
 		});
 	});
 
+	// https://github.com/xdan/jodit/issues/1888
+	describe('Collapsed cursor in BR mode', () => {
+		it('should change the indent of the same block on every command', () => {
+			const editor = getJodit({ enter: 'br' });
+			editor.value = '|First line<br>Second line';
+			setCursorToChar(editor);
+
+			editor.execCommand('indent');
+			expect(editor.value).equals(
+				'<p style="margin-left: 10px;">First line</p><br>Second line'
+			);
+
+			editor.execCommand('indent');
+			expect(editor.value).equals(
+				'<p style="margin-left: 20px;">First line</p><br>Second line'
+			);
+
+			editor.execCommand('outdent');
+			expect(editor.value).equals(
+				'<p style="margin-left: 10px;">First line</p><br>Second line'
+			);
+
+			editor.execCommand('outdent');
+			expect(editor.value).equals('<p>First line</p><br>Second line');
+		});
+
+		it('should indent the whole line when the cursor is in the middle', () => {
+			const editor = getJodit({ enter: 'br' });
+			editor.value = 'First| line<br>Second line';
+			setCursorToChar(editor);
+
+			editor.execCommand('indent');
+			editor.execCommand('indent');
+
+			expect(editor.value).equals(
+				'<p style="margin-left: 20px;">First line</p><br>Second line'
+			);
+		});
+	});
+
 	it('should indent multi-line selection of various child elements only on 1st 2 lines', () => {
 		const editor = getJodit();
 		editor.value = `
