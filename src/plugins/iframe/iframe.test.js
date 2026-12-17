@@ -241,6 +241,60 @@
 								);
 							});
 
+							// https://github.com/xdan/jodit/issues/1885
+							it('Should create elements that belong to the iframe window', function () {
+								const editor = Jodit.make(
+									appendTestArea(),
+									opt
+								);
+								editor.value =
+									'<html><head></head><body><p>Test</p></body></html>';
+
+								const { Dom } = Jodit.modules;
+
+								expect(Dom.isHTMLElement(editor.editor)).is
+									.true;
+								expect(
+									Dom.isHTMLElement(
+										editor.editor.querySelector('p')
+									)
+								).is.true;
+							});
+
+							it('Should indent a multi-line selection like without editHTMLDocumentMode', function () {
+								const indentBothLines = (options, value) => {
+									const editor = Jodit.make(
+										appendTestArea(),
+										{ ...opt, enter: 'br', ...options }
+									);
+									editor.value = value;
+
+									const range = editor.s.createRange();
+									range.setStart(editor.editor.firstChild, 0);
+									range.setEnd(editor.editor.lastChild, 11);
+									editor.s.selectRange(range);
+
+									editor.execCommand('indent');
+
+									return editor.editor.innerHTML;
+								};
+
+								const lines = 'First line<br>Second line';
+								const html = indentBothLines(
+									{},
+									`<html><head></head><body>${lines}</body></html>`
+								);
+								const usual = indentBothLines(
+									{ editHTMLDocumentMode: false },
+									lines
+								);
+
+								expect(
+									html.match(/margin-left: 10px/g)
+								).has.length(2);
+								expect(html).equals(usual);
+							});
+
 							it('Should replace entire document', function () {
 								const editor = Jodit.make(
 									appendTestArea(),
