@@ -286,8 +286,13 @@ export function iframe(editor: IJodit): void {
 				 * executes: nodes coming from an inert parser are flagged
 				 * "already started", exactly like `innerHTML`.
 				 * See GHSA-w3xv-x3fm-59ph.
+				 *
+				 * The parser is the iframe's own: adopted nodes keep the
+				 * prototypes of the window they were created in, and the
+				 * host's ones aren't `HTMLElement` for the iframe. See #1885
 				 */
 				const replaceDocument = (html: string): void => {
+					const { DOMParser } = doc.defaultView ?? window;
 					const inert = new DOMParser().parseFromString(
 						html,
 						'text/html'
