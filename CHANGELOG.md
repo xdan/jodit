@@ -9,6 +9,12 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.22.3
+
+#### :bug: Bug Fix
+
+- Indent and outdent now work on multi-line selections when both `iframe` and `editHTMLDocumentMode` are enabled ([#1885](https://github.com/xdan/jodit/issues/1885), [#1904](https://github.com/xdan/jodit/pull/1904)).
+
 ## 4.22.2
 
 #### :bug: Bug Fix
