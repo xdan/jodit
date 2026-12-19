@@ -266,10 +266,15 @@ export type ImageHAlign = 'normal' | 'left' | 'right' | 'center' | '';
 
 /**
  * Class names for each alignment, see `alignClasses`. An alignment can list
- * several sets of class names to recognise; aligning writes the first
+ * several sets of class names to recognise; aligning writes the first.
+ * `blockLeft` and `blockRight` are for tables: at that side, without text
+ * beside
  */
 export type HAlignClasses = Partial<
-	Record<Exclude<ImageHAlign, ''>, string | string[]>
+	Record<
+		Exclude<ImageHAlign, ''> | 'blockLeft' | 'blockRight',
+		string | string[]
+	>
 >;
 
 /**

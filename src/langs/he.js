@@ -246,5 +246,15 @@ module.exports = {
 	'Start at...': 'התחל מ...',
 	'Start numbering at': 'התחל מספור מ',
 	'Number for the first item': 'מספר הפריט הראשון',
-	Close: 'סגור'
+	Close: 'סגור',
+	'Table properties': 'מאפייני טבלה',
+	Color: 'צבע',
+	'No border': 'ללא גבול',
+	Solid: 'רציף',
+	Dashed: 'מקווקו',
+	Dotted: 'מנוקד',
+	Display: 'תצוגה',
+	Inline: 'בתוך הטקסט',
+	Block: 'בלוק',
+	'Invalid value': 'ערך לא חוקי'
 };

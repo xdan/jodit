@@ -53,6 +53,17 @@ export default [
 		name: 'align',
 		icon: 'left'
 	},
+	{
+		// Hidden unless the `table-properties` plugin answers
+		name: 'tableProperties',
+		tooltip: 'Table properties',
+		isVisible: (editor): boolean => editor.e.fire('canEditTable') === true,
+		exec: (editor, table): void => {
+			if (Dom.isTag(table, 'table')) {
+				editor.e.fire('openTableProperties', table);
+			}
+		}
+	},
 	'\n',
 	{
 		name: 'merge',

@@ -247,5 +247,15 @@ module.exports = {
 	'Start at...': 'شروع از...',
 	'Start numbering at': 'شروع شماره‌گذاری از',
 	'Number for the first item': 'شماره‌ی نخستین مورد',
-	Close: 'بستن'
+	Close: 'بستن',
+	'Table properties': 'ویژگی‌های جدول',
+	Color: 'رنگ',
+	'No border': 'بدون حاشیه',
+	Solid: 'ممتد',
+	Dashed: 'خط‌چین',
+	Dotted: 'نقطه‌چین',
+	Display: 'نمایش',
+	Inline: 'درون متن',
+	Block: 'بلوک',
+	'Invalid value': 'مقدار نامعتبر'
 };
