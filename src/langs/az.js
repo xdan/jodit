@@ -93,6 +93,7 @@ module.exports = {
 	Image: 'Şəkil',
 	file: 'Fayl',
 	'Image properties': 'Şəkil xassələri',
+	'Edit image': 'Şəkli redaktə et',
 	Cancel: 'Ləğv et',
 	Ok: 'OK',
 	'Your code is similar to HTML. Keep as HTML?':

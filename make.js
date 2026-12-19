@@ -5,6 +5,7 @@
  */
 module.exports = {
 	paths: [
+		'./src/plugins/edit-image/',
 		'./src/plugins/speech-recognize/',
 		// './src/plugins/ai-assistent/',
 		'./src/plugins/debug/'
