@@ -259,5 +259,12 @@ module.exports = {
 	'Start at...': 'Başlanğıc nömrəsi...',
 	'Start numbering at': 'Nömrələmənin başlanğıcı',
 	'Number for the first item': 'Birinci bəndin nömrəsi',
-	Close: 'Bağla'
+	Close: 'Bağla',
+	Attributes: 'Atributlar',
+	'Add attribute': 'Atribut əlavə et',
+	'Attribute name': 'Atributun adı',
+	'Attribute value': 'Atributun dəyəri',
+	'Invalid attribute name: %s': 'Yanlış atribut adı: %s',
+	'Event handler attributes are not allowed: %s':
+		'Hadisə işləyicisi atributlarına icazə verilmir: %s'
 };

@@ -249,5 +249,12 @@ module.exports = {
 	'Start at...': 'Začít od...',
 	'Start numbering at': 'Začít číslování od',
 	'Number for the first item': 'Číslo první položky',
-	Close: 'Zavřít'
+	Close: 'Zavřít',
+	Attributes: 'Atributy',
+	'Add attribute': 'Přidat atribut',
+	'Attribute name': 'Název atributu',
+	'Attribute value': 'Hodnota atributu',
+	'Invalid attribute name: %s': 'Neplatný název atributu: %s',
+	'Event handler attributes are not allowed: %s':
+		'Atributy obsluhy událostí nejsou povoleny: %s'
 };

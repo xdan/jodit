@@ -253,5 +253,12 @@ module.exports = {
 	'Start at...': 'Aloita numerosta...',
 	'Start numbering at': 'Aloita numerointi numerosta',
 	'Number for the first item': 'Ensimmäisen kohdan numero',
-	Close: 'Sulje'
+	Close: 'Sulje',
+	Attributes: 'Attribuutit',
+	'Add attribute': 'Lisää attribuutti',
+	'Attribute name': 'Attribuutin nimi',
+	'Attribute value': 'Attribuutin arvo',
+	'Invalid attribute name: %s': 'Virheellinen attribuutin nimi: %s',
+	'Event handler attributes are not allowed: %s':
+		'Tapahtumankäsittelijäattribuutit eivät ole sallittuja: %s'
 };

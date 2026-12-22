@@ -255,5 +255,12 @@ module.exports = {
 	'Start at...': 'Start på...',
 	'Start numbering at': 'Start nummereringen på',
 	'Number for the first item': 'Nummer for første punkt',
-	Close: 'Lukk'
+	Close: 'Lukk',
+	Attributes: 'Attributter',
+	'Add attribute': 'Legg til attributt',
+	'Attribute name': 'Attributtnavn',
+	'Attribute value': 'Attributtverdi',
+	'Invalid attribute name: %s': 'Ugyldig attributtnavn: %s',
+	'Event handler attributes are not allowed: %s':
+		'Hendelsesbehandler-attributter er ikke tillatt: %s'
 };

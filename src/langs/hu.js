@@ -248,5 +248,12 @@ module.exports = {
 	'Start at...': 'Kezdőszám...',
 	'Start numbering at': 'Számozás kezdőértéke',
 	'Number for the first item': 'Az első elem száma',
-	Close: 'Bezárás'
+	Close: 'Bezárás',
+	Attributes: 'Attribútumok',
+	'Add attribute': 'Attribútum hozzáadása',
+	'Attribute name': 'Attribútum neve',
+	'Attribute value': 'Attribútum értéke',
+	'Invalid attribute name: %s': 'Érvénytelen attribútumnév: %s',
+	'Event handler attributes are not allowed: %s':
+		'Az eseménykezelő attribútumok nem engedélyezettek: %s'
 };

@@ -108,6 +108,18 @@ Right-click on path item opens menu with:
 - **Remove**: Deletes element (or clears content if root)
 - **Select**: Selects element
 
+Other plugins can add their own actions: `beforeXPathContextMenu` is fired with the list of actions and the element, before the menu is shown.
+
+```typescript
+editor.events.on('beforeXPathContextMenu', (actions, element) => {
+    actions.push({
+        icon: 'pencil',
+        title: 'My action',
+        exec: () => console.log(element)
+    });
+});
+```
+
 ### Select All Button
 
 - Always present as first item

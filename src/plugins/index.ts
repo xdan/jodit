@@ -12,6 +12,7 @@
 
 import 'jodit/plugins/about/about';
 import 'jodit/plugins/add-new-line/add-new-line';
+import 'jodit/plugins/attributes/attributes';
 import 'jodit/plugins/backspace/backspace';
 // import 'jodit/plugins/debug/debug';
 import 'jodit/plugins/delete/delete';

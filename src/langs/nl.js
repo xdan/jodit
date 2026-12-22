@@ -248,5 +248,12 @@ module.exports = {
 	'Start at...': 'Beginnen bij...',
 	'Start numbering at': 'Nummering beginnen bij',
 	'Number for the first item': 'Nummer van het eerste item',
-	Close: 'Sluiten'
+	Close: 'Sluiten',
+	Attributes: 'Attributen',
+	'Add attribute': 'Attribuut toevoegen',
+	'Attribute name': 'Attribuutnaam',
+	'Attribute value': 'Attribuutwaarde',
+	'Invalid attribute name: %s': 'Ongeldige attribuutnaam: %s',
+	'Event handler attributes are not allowed: %s':
+		'Event-handler-attributen zijn niet toegestaan: %s'
 };
