@@ -9,6 +9,12 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.22.4
+
+#### :bug: Bug Fix
+
+- Corrected the Ukrainian tooltips for increasing and decreasing indentation ([#1919](https://github.com/xdan/jodit/pull/1919)).
+
 ## 4.22.3
 
 #### :bug: Bug Fix
