@@ -81,6 +81,48 @@ describe('Path plugin', function () {
 				});
 			});
 
+			describe('After a mouse click in the editing area', function () {
+				it('Should change a path to the element under the caret', async function () {
+					const editor = getJodit({
+						language: 'en',
+						showXPathInStatusbar: true,
+						history: {
+							timeout: 0
+						}
+					});
+
+					editor.value =
+						'<p>Simple text <a href="#">sss</a><span>s</span></p>';
+
+					const statusbar = editor.container.querySelector(
+						'.jodit-status-bar .jodit-xpath'
+					);
+
+					editor.editor.focus();
+
+					const range = editor.ed.createRange();
+					range.setStart(
+						editor.editor.querySelector('a').firstChild,
+						1
+					);
+					range.collapse(true);
+
+					const sel = editor.ew.getSelection();
+					sel.removeAllRanges();
+					sel.addRange(range);
+
+					simulateEvent('mouseup', 0, editor.editor);
+
+					await new Promise(resolve => setTimeout(resolve, 100));
+
+					expect(
+						Array.from(
+							statusbar.querySelectorAll('.jodit-xpath__item')
+						).map(item => item.textContent)
+					).deep.equals(['p', 'a']);
+				});
+			});
+
 			describe('After click on an element of path', function () {
 				it('Should select this element', function () {
 					const editor = getJodit({
