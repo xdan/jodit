@@ -247,5 +247,12 @@ module.exports = {
 	'Start at...': 'Mulai dari...',
 	'Start numbering at': 'Mulai penomoran dari',
 	'Number for the first item': 'Nomor untuk item pertama',
-	Close: 'Tutup'
+	Close: 'Tutup',
+	Attributes: 'Atribut',
+	'Add attribute': 'Tambah atribut',
+	'Attribute name': 'Nama atribut',
+	'Attribute value': 'Nilai atribut',
+	'Invalid attribute name: %s': 'Nama atribut tidak valid: %s',
+	'Event handler attributes are not allowed: %s':
+		'Atribut pengendali peristiwa tidak diizinkan: %s'
 };

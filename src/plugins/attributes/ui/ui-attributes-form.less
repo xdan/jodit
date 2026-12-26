@@ -1,0 +1,35 @@
+/*!
+ * Jodit Editor (https://xdsoft.net/jodit/)
+ * Released under MIT see LICENSE.txt in the project root for license information.
+ * Copyright (c) 2013-2026 Valerii Chupurnov. All rights reserved. https://xdsoft.net
+ */
+
+@import (reference) '../../../styles/variables';
+
+.jodit-ui-attributes-form {
+	padding: var(--padding-default);
+
+	&__row {
+		display: flex;
+		align-items: center;
+		margin-bottom: var(--padding-default);
+		gap: var(--padding-default);
+
+		// Over the full width that .jodit .jodit-input gives
+		.jodit-input.jodit-ui-attributes-form__name {
+			width: 35%;
+			flex: none;
+		}
+
+		.jodit-input.jodit-ui-attributes-form__value {
+			width: 0;
+			flex: 1;
+		}
+	}
+
+	&__add {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--padding-default);
+	}
+}

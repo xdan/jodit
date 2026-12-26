@@ -246,5 +246,12 @@ module.exports = {
 	'Start at...': 'התחל מ...',
 	'Start numbering at': 'התחל מספור מ',
 	'Number for the first item': 'מספר הפריט הראשון',
-	Close: 'סגור'
+	Close: 'סגור',
+	Attributes: 'מאפיינים',
+	'Add attribute': 'הוסף מאפיין',
+	'Attribute name': 'שם המאפיין',
+	'Attribute value': 'ערך המאפיין',
+	'Invalid attribute name: %s': 'שם מאפיין לא חוקי: %s',
+	'Event handler attributes are not allowed: %s':
+		'מאפייני מטפלי אירועים אינם מותרים: %s'
 };

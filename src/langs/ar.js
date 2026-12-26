@@ -250,5 +250,12 @@ module.exports = {
 	'Start at...': 'البدء من...',
 	'Start numbering at': 'بدء الترقيم من',
 	'Number for the first item': 'رقم العنصر الأول',
-	Close: 'إغلاق'
+	Close: 'إغلاق',
+	Attributes: 'السمات',
+	'Add attribute': 'إضافة سمة',
+	'Attribute name': 'اسم السمة',
+	'Attribute value': 'قيمة السمة',
+	'Invalid attribute name: %s': 'اسم سمة غير صالح: %s',
+	'Event handler attributes are not allowed: %s':
+		'سمات معالجات الأحداث غير مسموح بها: %s'
 };

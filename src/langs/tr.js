@@ -247,5 +247,12 @@ module.exports = {
 	'Start at...': 'Başlangıç numarası...',
 	'Start numbering at': 'Numaralandırma başlangıcı',
 	'Number for the first item': 'İlk öğenin numarası',
-	Close: 'Kapat'
+	Close: 'Kapat',
+	Attributes: 'Öznitelikler',
+	'Add attribute': 'Öznitelik ekle',
+	'Attribute name': 'Öznitelik adı',
+	'Attribute value': 'Öznitelik değeri',
+	'Invalid attribute name: %s': 'Geçersiz öznitelik adı: %s',
+	'Event handler attributes are not allowed: %s':
+		'Olay işleyici özniteliklerine izin verilmiyor: %s'
 };
