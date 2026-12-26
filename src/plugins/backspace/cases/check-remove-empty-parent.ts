@@ -78,9 +78,14 @@ export function checkRemoveEmptyParent(
 		jodit.editor
 	);
 
+	// setCursorIn falls back to appendChild, which throws for any node that
+	// cannot have children (a comment, a processing instruction, a CDATA
+	// section), so only hand it a node that can hold them.
 	if (
 		neighbor &&
-		!Dom.isText(neighbor) &&
+		(neighbor.nodeType === Node.ELEMENT_NODE ||
+			neighbor.nodeType === Node.DOCUMENT_NODE ||
+			neighbor.nodeType === Node.DOCUMENT_FRAGMENT_NODE) &&
 		!Dom.isTag(neighbor, INSEPARABLE_TAGS)
 	) {
 		setCursorIn(neighbor, !backspace);
