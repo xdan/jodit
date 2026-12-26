@@ -158,6 +158,19 @@ export default [
 		tooltip: 'Edit'
 	},
 	{
+		// Hidden unless the `edit-image` plugin answers
+		name: 'editImage',
+		icon: 'crop',
+		tooltip: 'Edit image',
+		isVisible: (editor: IJodit): boolean =>
+			editor.e.fire('canEditImage') === true,
+		exec: (editor: IJodit, image): void => {
+			if (Dom.isTag(image, 'img')) {
+				editor.e.fire('editImage', image);
+			}
+		}
+	},
+	{
 		name: 'caption',
 		exec: (editor: IJodit, image): void => {
 			if (!Dom.isTag(image, 'img')) {
