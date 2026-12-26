@@ -250,5 +250,15 @@ module.exports = {
 	'Start at...': 'البدء من...',
 	'Start numbering at': 'بدء الترقيم من',
 	'Number for the first item': 'رقم العنصر الأول',
-	Close: 'إغلاق'
+	Close: 'إغلاق',
+	'Table properties': 'خصائص الجدول',
+	Color: 'اللون',
+	'No border': 'بلا حدود',
+	Solid: 'متصل',
+	Dashed: 'متقطع',
+	Dotted: 'منقط',
+	Display: 'طريقة العرض',
+	Inline: 'ضمن النص',
+	Block: 'كتلة',
+	'Invalid value': 'قيمة غير صالحة'
 };

@@ -837,11 +837,13 @@ class Config implements IViewOptions {
 
 	/**
 	 * Class names to align elements with, by tag name, instead of an inline
-	 * `float` or `margin`: `img`, and `video`, `audio` and `iframe` in the
-	 * media popup. Aligning an element removes every class listed for its tag
-	 * and adds the chosen alignment's, which can be several separated by
-	 * spaces. An alignment can also list several such sets, to recognise each
-	 * of them; aligning writes the first. A media wrapper (see
+	 * `float` or `margin`: `img`, `video`, `audio` and `iframe` in the media
+	 * popup, and `table` in the `table-properties` plugin's dialog. Aligning
+	 * an element removes every class listed for its tag and adds the chosen
+	 * alignment's, which can be several separated by spaces. An alignment can
+	 * also list several such sets, to recognise each of them; aligning writes
+	 * the first. A table gets inline styles for an alignment that has no
+	 * classes. A media wrapper (see
 	 * `mediaWrappers`), and Jodit's own `jodit` and `jodit-media` wrappers,
 	 * are aligned with the classes for the media in them, and a captioned
 	 * image's wrapper (see `imageCaption`) with those for `img`.
