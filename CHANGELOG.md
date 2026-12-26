@@ -9,6 +9,12 @@
 > - :house: [Internal]
 > - :nail_care: [Polish]
 
+## 4.22.5
+
+#### :bug: Bug Fix
+
+- Formatting now applies to the selected text when the editor runs in an iframe inside a shadow root ([#1927](https://github.com/xdan/jodit/issues/1927), [#1928](https://github.com/xdan/jodit/pull/1928)).
+
 ## 4.22.4
 
 #### :bug: Bug Fix
