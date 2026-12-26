@@ -185,6 +185,27 @@ describe('Selection Module Tests', function () {
 			});
 		});
 
+		it('Should use the selection of the iframe when the editor is in Shadow DOM', () => {
+			const root = appendTestDiv().attachShadow({ mode: 'open' });
+			root.innerHTML = '<div></div>';
+			const editor = getJodit(
+				{ shadowRoot: root, iframe: true, globalFullSize: false },
+				root.firstChild
+			);
+			editor.value = '<p>abcd</p>';
+
+			// As a user selects it: the selection belongs to the iframe
+			const text = editor.editor.firstChild.firstChild;
+			editor.ew.getSelection().setBaseAndExtent(text, 1, text, 3);
+
+			expect(editor.s.isInsideArea).is.true;
+			expect(editor.s.sel.toString()).equals('bc');
+
+			editor.execCommand('bold');
+
+			expect(editor.value).equals('<p>a<strong>bc</strong>d</p>');
+		});
+
 		it('Should ignore fake nodes moved outside the editor', () => {
 			const editor = getJodit();
 			editor.value = '<p>ab|cd</p>';

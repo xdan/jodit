@@ -113,10 +113,18 @@ export class Selection implements ISelect {
 	}
 
 	/**
+	 * Shadow root the edited content is in. In iframe mode only the iframe is
+	 * inside it: the content and its selection belong to the iframe's document
+	 */
+	private get __shadowRoot(): Nullable<ShadowRoot> {
+		return (!this.j.iframe && this.j.o.shadowRoot) || null;
+	}
+
+	/**
 	 * Return current selection object
 	 */
 	get sel(): ISelect['sel'] {
-		const { shadowRoot } = this.j.o;
+		const shadowRoot = this.__shadowRoot;
 
 		if (shadowRoot) {
 			if (isFunction(shadowRoot.getSelection)) {
@@ -222,7 +230,7 @@ export class Selection implements ISelect {
 	 * to the composed view that [[sel]] may answer from.
 	 */
 	private __nativeRangeCount(): number {
-		const { shadowRoot } = this.j.o;
+		const shadowRoot = this.__shadowRoot;
 
 		if (shadowRoot && isFunction(shadowRoot.getSelection)) {
 			return shadowRoot.getSelection()?.rangeCount ?? 0;
