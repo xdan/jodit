@@ -10,7 +10,7 @@ import {
 	mockRequest
 } from '../../../test/screenshots/mock.request';
 
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('Search screenshot testing', () => {
 	test.beforeEach(async ({ page }) => {
@@ -36,6 +36,28 @@ test.describe('Search screenshot testing', () => {
 				await page.evaluate(() => {
 					(document.activeElement as HTMLInputElement).blur();
 				});
+
+				const icons = page.locator(
+					'.jodit-ui-search__buttons button svg'
+				);
+				await expect(icons).toHaveCount(3);
+
+				for (const icon of await icons.all()) {
+					const offset = await icon.evaluate(node => {
+						const button =
+							node.parentElement!.getBoundingClientRect();
+						const rect = node.getBoundingClientRect();
+						return (
+							Math.abs(
+								rect.left +
+									rect.right -
+									button.left -
+									button.right
+							) / 2
+						);
+					});
+					expect(offset).toBeLessThan(1);
+				}
 
 				await checkScreenshot(page, '.jodit-ui-search__box');
 			});
