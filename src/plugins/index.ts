@@ -79,4 +79,5 @@ import 'jodit/plugins/dtd/dtd';
 import 'jodit/plugins/xpath/xpath';
 // JODIT-SECTION-START:FAT
 import 'jodit/plugins/speech-recognize/speech-recognize';
+import 'jodit/plugins/table-properties/table-properties';
 // JODIT-SECTION-END:FAT

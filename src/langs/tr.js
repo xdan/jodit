@@ -247,5 +247,15 @@ module.exports = {
 	'Start at...': 'Başlangıç numarası...',
 	'Start numbering at': 'Numaralandırma başlangıcı',
 	'Number for the first item': 'İlk öğenin numarası',
-	Close: 'Kapat'
+	Close: 'Kapat',
+	'Table properties': 'Tablo özellikleri',
+	Color: 'Renk',
+	'No border': 'Kenarlık yok',
+	Solid: 'Düz',
+	Dashed: 'Kesik çizgili',
+	Dotted: 'Noktalı',
+	Display: 'Görünüm',
+	Inline: 'Satır içi',
+	Block: 'Blok',
+	'Invalid value': 'Geçersiz değer'
 };
