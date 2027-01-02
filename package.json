@@ -129,7 +129,7 @@
 		"tsx": "^4.23.13",
 		"typescript": "^6.0.3",
 		"webpack": "^5.111.0",
-		"webpack-cli": "^7.2.3",
+		"webpack-cli": "^8.0.0",
 		"webpack-dev-middleware": "^8.3.0",
 		"webpack-dev-server": "^6.0.0",
 		"webpack-hot-middleware": "^2.26.1",
