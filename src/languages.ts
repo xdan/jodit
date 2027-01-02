@@ -42,6 +42,7 @@ import sk from 'jodit/langs/sk';
 import sv from 'jodit/langs/sv';
 import tr from 'jodit/langs/tr';
 import ua from 'jodit/langs/ua';
+import vi from 'jodit/langs/vi';
 import zh_cn from 'jodit/langs/zh_cn';
 import zh_tw from 'jodit/langs/zh_tw';
 
@@ -73,6 +74,7 @@ exp = {
 	sv,
 	tr,
 	ua,
+	vi,
 	zh_cn,
 	zh_tw
 };

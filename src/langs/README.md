@@ -42,6 +42,7 @@ sk,
 sv,
 tr,
 ua,
+vi,
 zh_cn,
 zh_tw
 ```
