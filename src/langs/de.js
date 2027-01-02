@@ -255,5 +255,12 @@ module.exports = {
 	'Start at...': 'Beginnen bei...',
 	'Start numbering at': 'Nummerierung beginnen bei',
 	'Number for the first item': 'Nummer des ersten Eintrags',
-	Close: 'Schließen'
+	Close: 'Schließen',
+	Attributes: 'Attribute',
+	'Add attribute': 'Attribut hinzufügen',
+	'Attribute name': 'Attributname',
+	'Attribute value': 'Attributwert',
+	'Invalid attribute name: %s': 'Ungültiger Attributname: %s',
+	'Event handler attributes are not allowed: %s':
+		'Event-Handler-Attribute sind nicht erlaubt: %s'
 };

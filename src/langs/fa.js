@@ -247,5 +247,12 @@ module.exports = {
 	'Start at...': 'شروع از...',
 	'Start numbering at': 'شروع شماره‌گذاری از',
 	'Number for the first item': 'شماره‌ی نخستین مورد',
-	Close: 'بستن'
+	Close: 'بستن',
+	Attributes: 'ویژگی‌ها',
+	'Add attribute': 'افزودن ویژگی',
+	'Attribute name': 'نام ویژگی',
+	'Attribute value': 'مقدار ویژگی',
+	'Invalid attribute name: %s': 'نام ویژگی نامعتبر است: %s',
+	'Event handler attributes are not allowed: %s':
+		'ویژگی‌های کنترل‌کننده رویداد مجاز نیستند: %s'
 };

@@ -246,5 +246,12 @@ module.exports = {
 	'Start at...': '起始于...',
 	'Start numbering at': '编号起始值',
 	'Number for the first item': '第一项的编号',
-	Close: '关闭'
+	Close: '关闭',
+	Attributes: '属性',
+	'Add attribute': '添加属性',
+	'Attribute name': '属性名称',
+	'Attribute value': '属性值',
+	'Invalid attribute name: %s': '无效的属性名称: %s',
+	'Event handler attributes are not allowed: %s':
+		'不允许使用事件处理程序属性: %s'
 };

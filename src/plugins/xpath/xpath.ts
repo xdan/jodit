@@ -10,7 +10,11 @@
  * @module plugins/xpath
  */
 
-import type { IControlTypeStrong, IToolbarButton } from 'jodit/types';
+import type {
+	IContextMenuAction,
+	IControlTypeStrong,
+	IToolbarButton
+} from 'jodit/types';
 import { INVISIBLE_SPACE, MODE_WYSIWYG } from 'jodit/core/constants';
 import { Dom } from 'jodit/core/dom';
 import { pluginSystem } from 'jodit/core/global';
@@ -34,7 +38,7 @@ class xpath extends Plugin {
 			this.menu = new ContextMenu(this.j);
 		}
 
-		this.menu.show(event.clientX, event.clientY, [
+		const actions: Array<false | IContextMenuAction> = [
 			{
 				icon: 'bin',
 				title: bindElement === this.j.editor ? 'Clear' : 'Remove',
@@ -54,7 +58,12 @@ class xpath extends Plugin {
 					this.j.s.select(bindElement);
 				}
 			}
-		]);
+		];
+
+		// Other plugins can add their own actions for the element
+		this.j.e.fire('beforeXPathContextMenu', actions, bindElement);
+
+		this.menu.show(event.clientX, event.clientY, actions);
 
 		return false;
 	};

@@ -249,5 +249,12 @@ module.exports = {
 	'Start at...': 'Эхлэх дугаар...',
 	'Start numbering at': 'Дугаарлалт эхлэх',
 	'Number for the first item': 'Эхний зүйлийн дугаар',
-	Close: 'Хаах'
+	Close: 'Хаах',
+	Attributes: 'Шинж чанарууд',
+	'Add attribute': 'Шинж чанар нэмэх',
+	'Attribute name': 'Шинж чанарын нэр',
+	'Attribute value': 'Шинж чанарын утга',
+	'Invalid attribute name: %s': 'Шинж чанарын нэр буруу байна: %s',
+	'Event handler attributes are not allowed: %s':
+		'Үйл явдал боловсруулагчийн шинж чанарыг зөвшөөрөхгүй: %s'
 };

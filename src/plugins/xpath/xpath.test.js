@@ -176,6 +176,63 @@ describe('Path plugin', function () {
 
 					expect(context.parentNode).is.null;
 				});
+
+				it('Should let a plugin add its own actions', function () {
+					const editor = getJodit({
+						language: 'en',
+						showXPathInStatusbar: true,
+						history: {
+							timeout: 0
+						}
+					});
+
+					editor.value = '<p>Simple text <a href="#">sss</a></p>';
+
+					const anchor = editor.editor.querySelector('a');
+					let executed = 0;
+
+					editor.e.on(
+						'beforeXPathContextMenu',
+						(actions, element) => {
+							expect(element).equals(anchor);
+							actions.push({
+								title: 'Custom',
+								exec: () => executed++
+							});
+						}
+					);
+
+					editor.s.setCursorIn(anchor);
+
+					const statusbar = editor.container.querySelector(
+						'.jodit-status-bar .jodit-xpath'
+					);
+
+					const elm = statusbar.childNodes[2].querySelector('a'),
+						pos = Jodit.modules.Helpers.position(elm);
+
+					simulateEvent('contextmenu', 0, elm, function (o) {
+						Object.assign(o, {
+							clientX: pos.left + 10,
+							clientY: pos.top + 10
+						});
+					});
+
+					const buttons = Array.from(
+						getOpenedPopup(editor).querySelectorAll('button')
+					);
+
+					const titles = buttons.map(b => b.textContent.trim());
+
+					expect(titles.slice(0, 2)).deep.equals([
+						'Remove',
+						'Select'
+					]);
+					expect(titles[titles.length - 1]).equals('Custom');
+
+					simulateEvent('click', buttons[buttons.length - 1]);
+					expect(executed).equals(1);
+				});
 			});
 		});
 	});

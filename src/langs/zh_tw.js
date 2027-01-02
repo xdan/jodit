@@ -245,5 +245,12 @@ module.exports = {
 	'Start at...': '起始於...',
 	'Start numbering at': '編號起始值',
 	'Number for the first item': '第一項的編號',
-	Close: '關閉'
+	Close: '關閉',
+	Attributes: '屬性',
+	'Add attribute': '新增屬性',
+	'Attribute name': '屬性名稱',
+	'Attribute value': '屬性值',
+	'Invalid attribute name: %s': '無效的屬性名稱: %s',
+	'Event handler attributes are not allowed: %s':
+		'不允許使用事件處理常式屬性: %s'
 };

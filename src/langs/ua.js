@@ -246,5 +246,12 @@ module.exports = {
 	'Start at...': 'Почати з...',
 	'Start numbering at': 'Почати нумерацію з',
 	'Number for the first item': 'Номер першого пункту',
-	Close: 'Закрити'
+	Close: 'Закрити',
+	Attributes: 'Атрибути',
+	'Add attribute': 'Додати атрибут',
+	'Attribute name': "Ім'я атрибута",
+	'Attribute value': 'Значення атрибута',
+	'Invalid attribute name: %s': "Неприпустиме ім'я атрибута: %s",
+	'Event handler attributes are not allowed: %s':
+		'Атрибути обробників подій заборонені: %s'
 };
