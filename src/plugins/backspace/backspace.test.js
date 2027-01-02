@@ -2548,3 +2548,35 @@ describe('Backspace and Delete that an input method (IME) uses', () => {
 		expect(editor.value).equals('<p>ab|</p>');
 	});
 });
+
+// https://github.com/xdan/jodit/issues/1863
+describe('Backspace in an empty paragraph right after a comment', () => {
+	it('Should remove the empty paragraph without throwing', () => {
+		const editor = getJodit({ history: { timeout: 0 } });
+
+		editor.value = '<!--x--><p>|<br></p>';
+		setCursorToChar(editor);
+
+		expect(() => {
+			simulateEvent('keydown', Jodit.KEY_BACKSPACE, editor.editor);
+		}).does.not.throw();
+
+		expect(editor.value).equals('<!--x-->');
+	});
+});
+
+// https://github.com/xdan/jodit/issues/1863
+describe('Delete in an empty paragraph right before a comment', () => {
+	it('Should remove the empty paragraph without throwing', () => {
+		const editor = getJodit({ history: { timeout: 0 } });
+
+		editor.value = '<p>|<br></p><!--x-->';
+		setCursorToChar(editor);
+
+		expect(() => {
+			simulateEvent('keydown', Jodit.KEY_DELETE, editor.editor);
+		}).does.not.throw();
+
+		expect(editor.value).equals('<!--x-->');
+	});
+});
