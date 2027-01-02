@@ -86,6 +86,7 @@ module.exports = {
 	file: 'Файл',
 	Advanced: 'Розширені',
 	'Image properties': 'Властивості зображення',
+	'Edit image': 'Редагувати зображення',
 	Cancel: 'Відміна',
 	Ok: 'Ок',
 	'Your code is similar to HTML. Keep as HTML?':

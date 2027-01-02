@@ -85,6 +85,7 @@ module.exports = {
 	file: '파일',
 	Advanced: '고급',
 	'Image properties': '이미지 속성',
+	'Edit image': '이미지 편집',
 	Cancel: '취소',
 	Ok: '확인',
 	'Your code is similar to HTML. Keep as HTML?':

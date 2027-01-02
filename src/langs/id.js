@@ -87,6 +87,7 @@ module.exports = {
 	file: 'berkas',
 	Advanced: 'Lanjutan',
 	'Image properties': 'Properti gambar',
+	'Edit image': 'Edit gambar',
 	Cancel: 'Batal',
 	Ok: 'Ya',
 	'Your code is similar to HTML. Keep as HTML?':

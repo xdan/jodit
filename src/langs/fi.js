@@ -88,6 +88,7 @@ module.exports = {
 	Image: 'Kuva',
 	file: 'Tiedosto',
 	'Image properties': 'Kuvan ominaisuudet',
+	'Edit image': 'Muokkaa kuvaa',
 	Cancel: 'Peruuta',
 	Ok: 'Ok',
 	'Your code is similar to HTML. Keep as HTML?':

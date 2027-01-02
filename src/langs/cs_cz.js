@@ -88,6 +88,7 @@ module.exports = {
 	file: 'soubor',
 	Advanced: 'Rozšířené',
 	'Image properties': 'Vlastnosti obrázku',
+	'Edit image': 'Upravit obrázek',
 	Cancel: 'Zpět',
 	Ok: 'Ok',
 	'Your code is similar to HTML. Keep as HTML?':

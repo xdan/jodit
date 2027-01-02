@@ -86,6 +86,7 @@ module.exports = {
 	Image: 'Resim',
 	file: 'Dosya',
 	'Image properties': 'Resim özellikleri',
+	'Edit image': 'Resmi düzenle',
 	Cancel: 'İptal',
 	Ok: 'Tamam',
 	'Your code is similar to HTML. Keep as HTML?':

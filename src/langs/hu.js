@@ -88,6 +88,7 @@ module.exports = {
 	Image: 'Kép',
 	file: 'Fájl',
 	'Image properties': 'Kép tulajdonságai',
+	'Edit image': 'Kép szerkesztése',
 	Cancel: 'Mégsem',
 	Ok: 'OK',
 	'Your code is similar to HTML. Keep as HTML?':

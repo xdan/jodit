@@ -87,6 +87,7 @@ module.exports = {
 	Image: '图片',
 	file: 'file',
 	'Image properties': '图片属性',
+	'Edit image': '编辑图片',
 	Cancel: '取消',
 	Ok: '确定',
 	'Your code is similar to HTML. Keep as HTML?':
