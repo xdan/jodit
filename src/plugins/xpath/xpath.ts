@@ -208,7 +208,7 @@ class xpath extends Plugin {
 			this.j.e
 				.off('.xpath')
 				.on(
-					'pointerup.xpath change.xpath keydown.xpath changeSelection.xpath',
+					'mouseup.xpath change.xpath keydown.xpath changeSelection.xpath',
 					this.calcPath
 				)
 				.on(
