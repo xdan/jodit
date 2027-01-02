@@ -294,10 +294,12 @@ export class addNewLine extends Plugin {
 		const editor = this.j;
 
 		// Inside Shadow DOM `document.elementFromPoint` returns the shadow
-		// host, so the lookup must start from the shadow root
-		let currentElement = (
-			editor.o.shadowRoot ?? editor.ed
-		).elementFromPoint(e.clientX, e.clientY);
+		// host, so the lookup must start from the shadow root. In the iframe
+		// mode the content is in the iframe document instead
+		const root = editor.iframe
+			? editor.ed
+			: (editor.o.shadowRoot ?? editor.ed);
+		let currentElement = root.elementFromPoint(e.clientX, e.clientY);
 
 		if (
 			!Dom.isHTMLElement(currentElement) ||

@@ -448,11 +448,12 @@ export class selectCells extends Plugin {
 		table: HTMLTableElement
 	): Nullable<HTMLTableCellElement> {
 		// Inside Shadow DOM `document.elementFromPoint` returns the shadow
-		// host, so the lookup must start from the shadow root
-		const node = (this.j.o.shadowRoot ?? this.j.ed).elementFromPoint(
-			e.clientX,
-			e.clientY
-		);
+		// host, so the lookup must start from the shadow root. In the iframe
+		// mode the content is in the iframe document instead
+		const root = this.j.iframe
+			? this.j.ed
+			: (this.j.o.shadowRoot ?? this.j.ed);
+		const node = root.elementFromPoint(e.clientX, e.clientY);
 
 		return Dom.closest<HTMLTableCellElement>(
 			node,
