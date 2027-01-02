@@ -10,7 +10,7 @@
  * @module plugins/indent
  */
 
-import type { IJodit } from 'jodit/types';
+import type { HTMLTagNames, IJodit } from 'jodit/types';
 import { BR } from 'jodit/core/constants';
 import { Dom } from 'jodit/core/dom';
 import { pluginSystem } from 'jodit/core/global';
@@ -19,6 +19,120 @@ import { call } from 'jodit/core/helpers/utils';
 import './config';
 
 import { applyIndentToBox } from './helpers';
+
+/**
+ * Returns the ancestor of the node (or the node itself) that lies directly in the root
+ */
+function getTopNode(node: Node, root: Node): Node {
+	let top = node;
+
+	while (top.parentNode && top.parentNode !== root) {
+		top = top.parentNode;
+	}
+
+	return top;
+}
+
+function isLineBoundary(node: Node | null): boolean {
+	return Dom.isTag(node, BR) || Dom.isBlock(node);
+}
+
+function containsBr(node: Node): boolean {
+	return Dom.isElement(node) && node.querySelector(BR) != null;
+}
+
+/**
+ * Removes the element and then its parents inside the root while they are empty
+ */
+function removeEmptyParents(element: Node, root: Node): void {
+	let current = element;
+
+	while (
+		current !== root &&
+		Dom.isElement(current) &&
+		!current.textContent &&
+		!current.firstElementChild
+	) {
+		const parent = current.parentNode as Node;
+		parent.removeChild(current);
+		current = parent;
+	}
+}
+
+/**
+ * Moves the BR directly into the root and splits all its inline parents in two,
+ * so `one[BR]two` inside STRONG becomes STRONG, BR and STRONG
+ */
+function liftBr(br: Node, editor: IJodit): void {
+	const root = editor.editor;
+	const top = getTopNode(br, root);
+
+	if (top === br) {
+		return;
+	}
+
+	const rightParent = br.parentNode as Node;
+
+	// extractContents copies the partially selected parents with their attributes
+	const range = editor.s.createRange();
+	range.setStartBefore(top);
+	range.setEndBefore(br);
+	Dom.before(top, range.extractContents());
+	Dom.before(top, br);
+
+	// Find the copy of the BR parent in the left half
+	let leftParent = br.previousSibling as Node;
+
+	for (let node = rightParent; node !== top; node = node.parentNode as Node) {
+		leftParent = leftParent.lastChild as Node;
+	}
+
+	// When the BR was at the edge, one of the halves has nothing in it
+	removeEmptyParents(leftParent, root);
+	removeEmptyParents(rightParent, root);
+}
+
+/**
+ * Wraps the whole line around the node, up to the nearest BR or block
+ */
+function wrapLine(
+	current: Node,
+	tag: HTMLTagNames,
+	editor: IJodit
+): HTMLElement {
+	const root = editor.editor;
+
+	// Put the cursor marker first, so that it gets into the wrapper too
+	editor.s.save();
+
+	const prev = Dom.prev(current, isLineBoundary, root);
+	const next = Dom.next(current, isLineBoundary, root);
+
+	// A BR at the very end of its parents already separates the lines
+	if (
+		Dom.isTag(prev, BR) &&
+		Dom.next(prev, () => true, getTopNode(prev, root) as HTMLElement)
+	) {
+		liftBr(prev, editor);
+	}
+
+	if (Dom.isTag(next, BR)) {
+		liftBr(next, editor);
+	}
+
+	// Now the whole line lies directly in the editor
+	let start = getTopNode(current, root);
+
+	while (
+		start.previousSibling &&
+		!isLineBoundary(start.previousSibling) &&
+		!containsBr(start.previousSibling)
+	) {
+		start = start.previousSibling;
+	}
+
+	return Dom.wrapNextInline(start, tag, editor);
+}
 
 /**
  * Indents the line containing the selection or insertion point.
@@ -42,7 +156,10 @@ export function indent(editor: IJodit): void {
 
 		if (isBrMode && editor.s.isCollapsed()) {
 			if (current) {
-				const box = Dom.wrapNextInline(current, enterBlock, editor);
+				const box =
+					Dom.up(current, Dom.isBlock, editor.editor) ||
+					wrapLine(current, enterBlock, editor);
+
 				applyIndentToBox(processedElements, box, editor, command);
 				return false;
 			}
