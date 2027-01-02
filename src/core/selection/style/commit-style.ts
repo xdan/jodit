@@ -49,6 +49,10 @@ export class CommitStyle implements ICommitStyle {
 		return this.options.element || this.defaultTag;
 	}
 
+	get elementTags(): Set<HTMLTagNames> {
+		return new Set([this.element, ...(this.options.sameAs ?? [])]);
+	}
+
 	/**
 	 * New element is a block element
 	 */

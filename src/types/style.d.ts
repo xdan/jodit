@@ -27,6 +27,12 @@ export interface IStyleOptions {
 	 * them first, as subscript and superscript take each other's place
 	 */
 	exclude?: HTMLTagNames[];
+	/**
+	 * Tags that mean the same as the element, such as `b` for `strong`:
+	 * text inside them already has the style, so the commit removes them
+	 * as it removes the element
+	 */
+	sameAs?: HTMLTagNames[];
 	hooks?: {
 		beforeWrapList?(
 			mode: CommitMode,
@@ -70,6 +76,11 @@ export interface ICommitStyle {
 	readonly elementIsList: boolean;
 
 	readonly element: HTMLTagNames;
+
+	/**
+	 * The element and the tags that mean the same (options.sameAs)
+	 */
+	readonly elementTags: Set<HTMLTagNames>;
 
 	/**
 	 * New element is block
