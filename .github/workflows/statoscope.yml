@@ -123,7 +123,7 @@ jobs:
     - name: Comment PR
       if: steps.sizes.outputs.has_reference == 'true'
       continue-on-error: true
-      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v2
+      uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v2
       with:
         header: statoscope
         message: |
@@ -145,7 +145,7 @@ jobs:
     - name: Comment PR (no reference)
       if: steps.sizes.outputs.has_reference != 'true'
       continue-on-error: true
-      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v2
+      uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v2
       with:
         header: statoscope
         message: |
