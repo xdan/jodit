@@ -47,6 +47,6 @@ export const devServer = ({
 		}
 	],
 	hot: true,
-	host: 'localhost',
+	host: process.env.WEBPACK_DEV_HOST || 'localhost',
 	port
 });

@@ -5,6 +5,8 @@ All you need to build and test Jodit with a docker environment.
 
 No installation required on the host except docker.
 
+The image is based on Node 22 (as in `.nvmrc`) and includes Chromium, which runs the tests in headless mode.
+
 ## Docker installation
 Follow instructions on [docker website](https://docs.docker.com/get-docker/)
 
